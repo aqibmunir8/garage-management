@@ -12,19 +12,19 @@ export async function runInventoryBatchesMigration() {
             ADD COLUMN IF NOT EXISTS valuation_method VARCHAR(20) NOT NULL DEFAULT 'fifo';
         `);
 
-        // Add check constraint if not already present
-        try {
-            await client.query(`
-                ALTER TABLE workshop_settings 
-                ADD CONSTRAINT chk_valuation_method 
-                CHECK (valuation_method IN ('fifo', 'lifo', 'normal'));
-            `);
-        } catch (constraintErr) {
-            // Constraint may already exist
-            if (constraintErr.code !== '42710') {
-                console.warn("Notice checking valuation_method constraint:", constraintErr.message);
-            }
-        }
+        // Add check constraint if not already present (using idempotent DO block so transaction is not aborted)
+        await client.query(`
+            DO $$
+            BEGIN
+                IF NOT EXISTS (
+                    SELECT 1 FROM pg_constraint WHERE conname = 'chk_valuation_method'
+                ) THEN
+                    ALTER TABLE workshop_settings 
+                    ADD CONSTRAINT chk_valuation_method 
+                    CHECK (valuation_method IN ('fifo', 'lifo', 'normal'));
+                END IF;
+            END $$;
+        `);
 
         // 2. Create inventory_batches table
         await client.query(`

@@ -13,9 +13,8 @@ if (!process.env.DATABASE_URL) {
 }
 
 const isProduction = process.env.NODE_ENV === "production";
-const sslRejectUnauthorized = process.env.PG_SSL_REJECT_UNAUTHORIZED !== undefined
-    ? process.env.PG_SSL_REJECT_UNAUTHORIZED === "true"
-    : isProduction;
+// Neon serverless PostgreSQL SNI endpoints require rejectUnauthorized: false unless a custom CA bundle is provided
+const sslRejectUnauthorized = process.env.PG_SSL_REJECT_UNAUTHORIZED === "true";
 
 if (!sslRejectUnauthorized) {
     console.warn("⚠️ SECURITY WARNING (SEC-12): PostgreSQL TLS certificate verification is disabled (rejectUnauthorized: false). Set PG_SSL_REJECT_UNAUTHORIZED=true in production to prevent MitM.");
@@ -31,7 +30,7 @@ const poolConfig = {
         },
     max: parseInt(process.env.PG_MAX_CONNECTIONS, 10) || 10,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 5000,
+    connectionTimeoutMillis: 30000,
 };
 
 export const pool = new Pool(poolConfig);

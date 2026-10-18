@@ -1,22 +1,4 @@
-import pg from 'pg';
-import path from 'path';
-import dotenv from 'dotenv';
-import { fileURLToPath } from 'url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.join(__dirname, '.env') });
-
-const connectionString = process.env.DATABASE_URL;
-
-if (!connectionString) {
-    console.error("❌ DATABASE_URL is not defined in .env");
-    process.exit(1);
-}
-
-const pool = new pg.Pool({
-    connectionString,
-    ssl: { rejectUnauthorized: false }
-});
+import pool from './db.js';
 
 export async function runAppointmentMigration() {
     const client = await pool.connect();

@@ -16,9 +16,7 @@ if (!connectionString) {
 }
 
 const isProduction = process.env.NODE_ENV === "production";
-const sslRejectUnauthorized = process.env.PG_SSL_REJECT_UNAUTHORIZED !== undefined
-    ? process.env.PG_SSL_REJECT_UNAUTHORIZED === "true"
-    : isProduction;
+const sslRejectUnauthorized = process.env.PG_SSL_REJECT_UNAUTHORIZED === "true";
 
 const pool = new pg.Pool({
     connectionString,

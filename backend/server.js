@@ -157,8 +157,8 @@ app.use("/api/admin/users", usersRoutes);
 // ==========================================
 app.use(errorHandler);
 
-app.listen(port, () => {
-    console.log(`🚀 Precision Garage API Server running on http://localhost:${port}`);
+app.listen(port, "0.0.0.0", () => {
+    console.log(`🚀 Precision Garage API Server running on port ${port}`);
     migrateSettingsAndTax().catch((err) => {
         console.warn("⚠️ Automatic settings migration notice:", err.message);
     });
