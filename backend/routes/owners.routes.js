@@ -170,6 +170,40 @@ router.get("/unlinked", requireRole(["admin"]), async (req, res) => {
     }
 });
 
+// GET /api/owners/search - Search car owners by name, phone, email, or owner ID
+router.get("/search", requireRole(["admin", "staff"]), async (req, res) => {
+    const q = String(req.query.query || req.query.q || "").trim();
+    if (!q) {
+        return res.json({ success: true, data: [] });
+    }
+
+    try {
+        const pattern = `%${q}%`;
+        const result = await pool.query(
+            `SELECT
+                owner_id,
+                full_name,
+                phone_number,
+                email_address,
+                billing_address,
+                vat_number,
+                is_vip
+             FROM car_owners
+             WHERE owner_id ILIKE $1
+                OR full_name ILIKE $1
+                OR phone_number ILIKE $1
+                OR email_address ILIKE $1
+             ORDER BY full_name ASC
+             LIMIT 15;`,
+            [pattern]
+        );
+        return res.json({ success: true, data: result.rows });
+    } catch (err) {
+        console.error("Error searching owners:", err);
+        return res.status(500).json({ error: "Failed to search car owners", details: err.message });
+    }
+});
+
 // GET /api/owners/:id - Detailed profile with vehicles and work orders
 router.get("/:id", async (req, res) => {
     const { id } = req.params;

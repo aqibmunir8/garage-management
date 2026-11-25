@@ -385,8 +385,8 @@ router.get("/:id/details", async (req, res) => {
     }
 });
 
-// POST /api/inventory - Add a new part to inventory_data with initial batch
-router.post("/", async (req, res) => {
+// POST /api/inventory - Add a new part to inventory_data with initial batch (Admin only)
+router.post("/", requireRole(["admin"]), async (req, res) => {
     const {
         sku,
         part_name,
@@ -522,8 +522,8 @@ router.post("/", async (req, res) => {
     }
 });
 
-// PATCH /api/inventory/:id - Update part details and record price adjustments if modified
-router.patch("/:id", async (req, res) => {
+// PATCH /api/inventory/:id - Update part details and record price adjustments if modified (Admin only)
+router.patch("/:id", requireRole(["admin"]), async (req, res) => {
     const { id } = req.params;
     const partId = parseInt(id, 10);
 
@@ -712,8 +712,8 @@ router.patch("/:id", async (req, res) => {
     }
 });
 
-// PATCH /api/inventory/:id/restock - Restock part with distinct batch price (FIFO/LIFO Multi-Batch Support)
-router.patch("/:id/restock", async (req, res) => {
+// PATCH /api/inventory/:id/restock - Restock part with distinct batch price (FIFO/LIFO Multi-Batch Support, Admin only)
+router.patch("/:id/restock", requireRole(["admin"]), async (req, res) => {
     const { id } = req.params;
     const partId = parseInt(id, 10);
     const {

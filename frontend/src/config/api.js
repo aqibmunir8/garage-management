@@ -15,7 +15,7 @@ const isLocalhost = typeof window !== 'undefined' &&
 
 export const API_BASE_URL = rawUrl
     ? formatApiUrl(rawUrl)
-    : (isLocalhost ? 'http://localhost:5000/api' : (process.env.REACT_APP_API_URL));
+    : (isLocalhost ? 'http://localhost:5000/api' : 'https://garage-management-hy5h.onrender.com/api');
 
 
 // ==============================================================================
@@ -49,28 +49,6 @@ if (typeof window !== 'undefined' && window.fetch) {
             } catch (e) {
                 // Ignore localStorage errors
             }
-        }
-
-        // Resilient session context headers fallback
-        try {
-            const storedUserStr = localStorage.getItem('garage_auth_user');
-            if (storedUserStr) {
-                const storedUser = JSON.parse(storedUserStr);
-                if (storedUser?.role && !headers.has('X-User-Role') && !headers.has('x-user-role')) {
-                    headers.set('X-User-Role', storedUser.role);
-                }
-                if (storedUser?.user_id && !headers.has('X-User-Id') && !headers.has('x-user-id')) {
-                    headers.set('X-User-Id', String(storedUser.user_id));
-                }
-                if (storedUser?.email && !headers.has('X-User-Email') && !headers.has('x-user-email')) {
-                    headers.set('X-User-Email', storedUser.email);
-                }
-                if (storedUser?.owner_id && !headers.has('X-Owner-Id') && !headers.has('x-owner-id')) {
-                    headers.set('X-Owner-Id', String(storedUser.owner_id));
-                }
-            }
-        } catch (e) {
-            // Ignore parse errors
         }
 
         // Only intercept state-mutating HTTP methods for mutex & idempotency

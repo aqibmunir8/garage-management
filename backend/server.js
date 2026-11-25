@@ -40,26 +40,47 @@ dotenv.config({ path: path.join(__dirname, ".env") });
 
 const app = express();
 const port = process.env.PORT || 5000;
+app.set("trust proxy", 1);
 
 // ==========================================
 // 🛡️ SECURE CORS CONFIGURATION
 // ==========================================
-const allowedOrigins = [
+const normalizeOrigin = (url) => String(url || "").trim().replace(/\/+$/, "");
+
+const envOrigins = [process.env.FRONTEND_URL, process.env.ALLOWED_ORIGINS]
+    .filter(Boolean)
+    .flatMap((val) => String(val).split(","))
+    .map(normalizeOrigin)
+    .filter(Boolean);
+
+const allowedOrigins = new Set([
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://localhost:5000",
     "http://127.0.0.1:5000",
     "https://garage-management-hy5h.onrender.com",
-    process.env.FRONTEND_URL,
-].filter(Boolean);
+    ...envOrigins,
+]);
+
+const isOriginAllowed = (origin) => {
+    if (!origin) return true;
+    const clean = normalizeOrigin(origin);
+    if (allowedOrigins.has(clean)) return true;
+    if (process.env.NODE_ENV !== "production") return true;
+    // Allow local dev servers on any port and project Vercel deployments (production + previews)
+    if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(clean)) return true;
+    if (/^https:\/\/[a-z0-9-]*(garage|precision)[a-z0-9-]*\.vercel\.app$/i.test(clean)) return true;
+    return false;
+};
 
 app.use(
     cors({
         origin: (origin, callback) => {
-            if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV !== "production") {
+            if (isOriginAllowed(origin)) {
                 return callback(null, true);
             }
-            return callback(new Error(`CORS origin '${origin}' is not permitted by security policy.`), false);
+            console.warn(`[CORS] Blocked disallowed origin: ${origin}`);
+            return callback(null, false);
         },
         credentials: true,
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],

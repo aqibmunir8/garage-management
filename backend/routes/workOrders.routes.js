@@ -572,6 +572,7 @@ router.delete("/:id", requireRole(["admin"]), async (req, res) => {
                 "SELECT allocation_id, batch_id, quantity FROM work_order_item_allocations WHERE item_id = $1;",
                 [part.item_id]
             );
+            let restoredViaBatch = false;
             if (allocRes.rows.length > 0) {
                 for (const alloc of allocRes.rows) {
                     await client.query(
@@ -581,6 +582,7 @@ router.delete("/:id", requireRole(["admin"]), async (req, res) => {
                         [alloc.quantity, alloc.batch_id]
                     );
                 }
+                restoredViaBatch = true;
             } else {
                 // Fallback for legacy records
                 const latestBatch = await client.query(
@@ -592,15 +594,18 @@ router.delete("/:id", requireRole(["admin"]), async (req, res) => {
                         "UPDATE inventory_batches SET quantity_remaining = quantity_remaining + $1 WHERE batch_id = $2;",
                         [Math.round(parseFloat(part.quantity_or_hours) || 1), latestBatch.rows[0].batch_id]
                     );
+                    restoredViaBatch = true;
                 }
             }
 
-            const qty = parseFloat(part.quantity_or_hours) || 0;
-            if (qty > 0) {
-                await client.query(
-                    "UPDATE inventory_data SET stock_quantity = stock_quantity + $1 WHERE part_id = $2;",
-                    [qty, part.part_id]
-                );
+            if (!restoredViaBatch) {
+                const qty = parseFloat(part.quantity_or_hours) || 0;
+                if (qty > 0) {
+                    await client.query(
+                        "UPDATE inventory_data SET stock_quantity = stock_quantity + $1 WHERE part_id = $2;",
+                        [qty, part.part_id]
+                    );
+                }
             }
         }
 
@@ -847,6 +852,7 @@ router.post("/:id/items", requireRole(["admin", "staff"]), async (req, res) => {
                 [pId]
             );
 
+            let allocatedFromBatches = false;
             for (const batch of batchesRes.rows) {
                 if (neededQty <= 0) break;
                 const deduct = Math.min(neededQty, batch.quantity_remaining);
@@ -865,14 +871,18 @@ router.post("/:id/items", requireRole(["admin", "staff"]), async (req, res) => {
                 );
 
                 neededQty -= deduct;
+                allocatedFromBatches = true;
             }
 
-            await client.query(
-                `UPDATE inventory_data 
-                 SET stock_quantity = GREATEST(stock_quantity - $1, 0) 
-                 WHERE part_id = $2;`,
-                [Math.round(qty), pId]
-            );
+            // When batches are updated, trg_sync_inventory_batch_stock synchronizes inventory_data.stock_quantity automatically
+            if (!allocatedFromBatches) {
+                await client.query(
+                    `UPDATE inventory_data 
+                     SET stock_quantity = GREATEST(stock_quantity - $1, 0) 
+                     WHERE part_id = $2;`,
+                    [Math.round(qty), pId]
+                );
+            }
             await deleteCachePattern("garage:cache:inventory:*");
         }
 
@@ -932,6 +942,7 @@ router.delete("/:id/items/:itemId", requireRole(["admin", "staff"]), async (req,
                 [deletedItem.item_id]
             );
 
+            let restoredViaBatch = false;
             if (allocRes.rows.length > 0) {
                 for (const alloc of allocRes.rows) {
                     await client.query(
@@ -942,6 +953,7 @@ router.delete("/:id/items/:itemId", requireRole(["admin", "staff"]), async (req,
                     );
                 }
                 await client.query("DELETE FROM work_order_item_allocations WHERE item_id = $1;", [deletedItem.item_id]);
+                restoredViaBatch = true;
             } else {
                 // Fallback for legacy records: restore to most recent batch
                 const latestBatch = await client.query(
@@ -953,16 +965,19 @@ router.delete("/:id/items/:itemId", requireRole(["admin", "staff"]), async (req,
                         "UPDATE inventory_batches SET quantity_remaining = quantity_remaining + $1 WHERE batch_id = $2;",
                         [Math.round(parseFloat(deletedItem.quantity_or_hours) || 1), latestBatch.rows[0].batch_id]
                     );
+                    restoredViaBatch = true;
                 }
             }
 
-            const returnQty = Math.round(parseFloat(deletedItem.quantity_or_hours) || 1);
-            await client.query(
-                `UPDATE inventory_data 
-                 SET stock_quantity = stock_quantity + $1 
-                 WHERE part_id = $2;`,
-                [returnQty, parseInt(deletedItem.part_id, 10)]
-            );
+            if (!restoredViaBatch) {
+                const returnQty = Math.round(parseFloat(deletedItem.quantity_or_hours) || 1);
+                await client.query(
+                    `UPDATE inventory_data 
+                     SET stock_quantity = stock_quantity + $1 
+                     WHERE part_id = $2;`,
+                    [returnQty, parseInt(deletedItem.part_id, 10)]
+                );
+            }
             await deleteCachePattern("garage:cache:inventory:*");
         }
 

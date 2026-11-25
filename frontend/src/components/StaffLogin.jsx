@@ -74,10 +74,18 @@ export default function StaffLogin() {
                 }),
             });
 
-            const json = await res.json();
+            let json = null;
+            try {
+                json = await res.json();
+            } catch (_) {
+                json = null;
+            }
 
-            if (!res.ok || !json.success) {
-                setErrorMsg(json.error || 'Authentication failed. Please check your credentials.');
+            if (!res.ok || !json?.success) {
+                const fallbackMsg = res.status >= 502
+                    ? `Authentication server temporarily unavailable (HTTP ${res.status}). If deployed on Render, it may be waking up—please retry.`
+                    : 'Authentication failed. Please check your credentials.';
+                setErrorMsg(json?.error || fallbackMsg);
                 setIsLoading(false);
                 return;
             }

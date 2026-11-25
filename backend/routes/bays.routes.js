@@ -29,7 +29,7 @@ const minutesToTime = (minutes) => {
 // ==========================================
 // 1. GET /api/bays - List all Workshop Bays with load telemetry
 // ==========================================
-router.get("/", requireRole(["admin", "staff"]), async (req, res) => {
+router.get("/", async (req, res) => {
     const cacheKey = "garage:cache:bays:all";
 
     try {

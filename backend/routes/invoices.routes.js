@@ -547,22 +547,32 @@ router.put("/:id/tax", requireRole(["admin"]), async (req, res) => {
 // PATCH /api/invoices/:id - General update (supports customer_vat, tax_percentage and/or status)
 router.patch("/:id", requireRole(["admin"]), async (req, res) => {
     const { id } = req.params;
-    const { customer_vat, tax_percentage, tax_rate, status } = req.body;
+    const { customer_vat, sync_master_profile = false, tax_percentage, tax_rate, status } = req.body;
 
     if (customer_vat !== undefined && tax_percentage === undefined && tax_rate === undefined && status === undefined) {
         const cleanVat = customer_vat !== null ? String(customer_vat).trim() : "";
         try {
+            const checkRes = await pool.query(
+                "SELECT invoice_id, status FROM invoice_data WHERE UPPER(TRIM(invoice_id)) = UPPER(TRIM($1)) OR UPPER(TRIM(work_order_id)) = UPPER(TRIM($1));",
+                [id.trim()]
+            );
+            if (checkRes.rows.length === 0) return res.status(404).json({ error: "Invoice not found" });
+            if (checkRes.rows[0].status === "paid") {
+                return res.status(403).json({
+                    error: "This invoice is finalized and marked as 'Paid'. Statutory tax numbers cannot be modified on settled tax invoices.",
+                    code: "INVOICE_PAID_VAT_LOCKED",
+                });
+            }
             const result = await pool.query(
                 "UPDATE invoice_data SET customer_vat = $1 WHERE UPPER(TRIM(invoice_id)) = UPPER(TRIM($2)) OR UPPER(TRIM(work_order_id)) = UPPER(TRIM($2)) RETURNING *;",
                 [cleanVat, id.trim()]
             );
-            if (result.rows.length === 0) return res.status(404).json({ error: "Invoice not found" });
             const inv = result.rows[0];
-            if (inv.owner_id && cleanVat) {
+            if (sync_master_profile && inv.owner_id && cleanVat) {
                 await pool.query("UPDATE car_owners SET vat_number = $1 WHERE owner_id = $2;", [cleanVat, inv.owner_id]);
+                await deleteCachePattern("garage:cache:owner*");
             }
             await deleteCachePattern("garage:cache:invoice*");
-            await deleteCachePattern("garage:cache:owner*");
             return res.json({ success: true, message: "Customer VAT updated.", data: inv });
         } catch (err) {
             return res.status(500).json({ error: "Failed to update customer VAT", details: err.message });

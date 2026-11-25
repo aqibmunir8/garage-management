@@ -28,12 +28,7 @@ export default function AIChatReports() {
         const fetchSuggestions = async () => {
             try {
                 const savedToken = token || localStorage.getItem('garage_auth_token');
-                const reqHeaders = {
-                    'X-User-Role': user?.role || (isAdmin ? 'admin' : 'owner'),
-                    'X-User-Id': user?.user_id || '',
-                    'X-User-Email': user?.email || '',
-                    'X-Owner-Id': user?.owner_id || '',
-                };
+                const reqHeaders = {};
                 if (savedToken) {
                     reqHeaders['Authorization'] = `Bearer ${savedToken}`;
                 }
@@ -91,10 +86,6 @@ export default function AIChatReports() {
 
             const reqHeaders = {
                 'Content-Type': 'application/json',
-                'X-User-Role': user?.role || (isAdmin ? 'admin' : 'owner'),
-                'X-User-Id': user?.user_id || '',
-                'X-User-Email': user?.email || '',
-                'X-Owner-Id': user?.owner_id || '',
             };
             if (savedToken) {
                 reqHeaders['Authorization'] = `Bearer ${savedToken}`;
@@ -106,7 +97,6 @@ export default function AIChatReports() {
                 body: JSON.stringify({
                     prompt: queryText,
                     chatHistory: chatHistory,
-                    user: user,
                 }),
             });
 
