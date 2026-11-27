@@ -2,6 +2,7 @@ import express from "express";
 import pool from "../db.js";
 import { getCache, setCache, deleteCachePattern } from "../redis.js";
 import { authenticateToken, requireRole } from "../middleware/auth.js";
+import { cleanupExpiredScheduledTasks } from "../services/scheduleCleanup.js";
 
 const router = express.Router();
 router.use(authenticateToken);
@@ -30,6 +31,12 @@ const minutesToTime = (minutes) => {
 // 1. GET /api/bays - List all Workshop Bays with load telemetry
 // ==========================================
 router.get("/", async (req, res) => {
+    try {
+        await cleanupExpiredScheduledTasks();
+    } catch (cleanupErr) {
+        console.warn("Notice: pre-fetch bays cleanup skipped:", cleanupErr.message);
+    }
+
     const cacheKey = "garage:cache:bays:all";
 
     try {

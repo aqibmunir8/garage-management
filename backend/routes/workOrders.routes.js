@@ -2,6 +2,7 @@ import express from "express";
 import pool from "../db.js";
 import { getCache, setCache, deleteCache, deleteCachePattern } from "../redis.js";
 import { authenticateToken, requireRole } from "../middleware/auth.js";
+import { cleanupExpiredScheduledTasks } from "../services/scheduleCleanup.js";
 
 const router = express.Router();
 
@@ -256,6 +257,12 @@ export const handleIntake = async (req, res) => {
 // WORK ORDERS LIST & METRICS
 // ==========================================
 export const handleGetWorkOrdersList = async (req, res) => {
+    try {
+        await cleanupExpiredScheduledTasks();
+    } catch (cleanupErr) {
+        console.warn("Notice: pre-fetch work orders cleanup skipped:", cleanupErr.message);
+    }
+
     const isOwner = req.user?.role === "car_owner" || req.user?.role === "owner";
     const ownerScopeId = isOwner ? req.user?.owner_id : null;
     const cacheKey = `garage:cache:workorders:list:${ownerScopeId || "all"}`;
@@ -703,6 +710,30 @@ router.patch("/:id/status", requireRole(["admin", "staff"]), async (req, res) =>
             [status, id]
         );
 
+        // Keep linked scheduled_tasks synchronized with work order progression
+        if (["in_progress", "diagnosed"].includes(status)) {
+            await pool.query(
+                `UPDATE scheduled_tasks
+                 SET status = 'in_progress', updated_at = CURRENT_TIMESTAMP
+                 WHERE work_order_id = $1 AND status = 'scheduled';`,
+                [id]
+            );
+        } else if (["ready", "completed"].includes(status)) {
+            await pool.query(
+                `UPDATE scheduled_tasks
+                 SET status = 'completed', updated_at = CURRENT_TIMESTAMP
+                 WHERE work_order_id = $1 AND status IN ('scheduled', 'in_progress');`,
+                [id]
+            );
+        } else if (status === "cancelled") {
+            await pool.query(
+                `UPDATE scheduled_tasks
+                 SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP
+                 WHERE work_order_id = $1 AND status IN ('scheduled', 'in_progress');`,
+                [id]
+            );
+        }
+
         // Audit Log
         await pool.query(
             `INSERT INTO audit_logs (work_order_id, staff_id, event_type, description, payload_json)
@@ -717,6 +748,9 @@ router.patch("/:id/status", requireRole(["admin", "staff"]), async (req, res) =>
 
         await deleteCachePattern("garage:cache:workorders:*");
         await deleteCache(`garage:cache:workorder:details:${id}`);
+        await deleteCachePattern("garage:cache:schedules:*");
+        await deleteCachePattern("garage:cache:appointments:*");
+        await deleteCachePattern("garage:cache:bays:*");
         await deleteCachePattern("garage:cache:owner:vehicles:*");
         await deleteCachePattern("garage:cache:vehicle:*");
         await deleteCachePattern("garage:cache:dashboard:*");

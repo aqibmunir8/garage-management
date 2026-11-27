@@ -2,6 +2,7 @@ import express from "express";
 import pool from "../db.js";
 import { getCache, setCache, deleteCachePattern } from "../redis.js";
 import { authenticateToken, requireRole } from "../middleware/auth.js";
+import { cleanupExpiredScheduledTasks } from "../services/scheduleCleanup.js";
 
 const router = express.Router();
 router.use(authenticateToken);
@@ -66,6 +67,12 @@ const validateWithinWorkshopHours = async (client, appointmentDate, startTime, e
 // 1. GET /api/appointments - List appointments with full joins
 // ==========================================
 router.get("/", async (req, res) => {
+    try {
+        await cleanupExpiredScheduledTasks();
+    } catch (cleanupErr) {
+        console.warn("Notice: pre-fetch appointment cleanup skipped:", cleanupErr.message);
+    }
+
     const rawRole = (req.user?.role || "").toLowerCase();
     const isOwner = rawRole === "car_owner" || rawRole === "owner";
 
@@ -158,6 +165,12 @@ router.get("/", async (req, res) => {
 // Returns work orders in 'received', 'diagnosed', or 'scheduled' phase with schedule status
 // ==========================================
 router.get("/eligible-work-orders", requireRole(["admin", "staff"]), async (req, res) => {
+    try {
+        await cleanupExpiredScheduledTasks();
+    } catch (cleanupErr) {
+        console.warn("Notice: eligible work orders cleanup skipped:", cleanupErr.message);
+    }
+
     try {
         const query = `
             SELECT 

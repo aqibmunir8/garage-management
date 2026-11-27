@@ -2,6 +2,7 @@ import express from "express";
 import pool from "../db.js";
 import { getCache, setCache, deleteCachePattern } from "../redis.js";
 import { authenticateToken, requireRole } from "../middleware/auth.js";
+import { cleanupExpiredScheduledTasks } from "../services/scheduleCleanup.js";
 
 const router = express.Router();
 
@@ -11,6 +12,12 @@ router.use(requireRole(["admin", "staff"]));
 
 // GET /api/schedules - Fetch all scheduled repair and maintenance tasks
 router.get("/", async (req, res) => {
+    try {
+        await cleanupExpiredScheduledTasks();
+    } catch (cleanupErr) {
+        console.warn("Notice: pre-fetch schedule cleanup skipped:", cleanupErr.message);
+    }
+
     const { date, week_start, include_cancelled } = req.query;
     const cacheKey = `garage:cache:schedules:${date || "all"}:${week_start || "current"}:${include_cancelled || "active"}`;
 
@@ -201,8 +208,27 @@ router.post("/", async (req, res) => {
     }
 });
 
-// PATCH /api/schedules/:id - Update scheduled task
-router.patch("/:id", async (req, res) => {
+// POST /api/schedules/cleanup-expired - Manually purge expired unreceived tasks (>24h)
+router.post("/cleanup-expired", requireRole(["admin"]), async (req, res) => {
+    try {
+        const graceHours = req.body?.grace_hours ? parseInt(req.body.grace_hours, 10) : 24;
+        const result = await cleanupExpiredScheduledTasks({
+            force: true,
+            graceHours: isNaN(graceHours) || graceHours < 1 ? 24 : graceHours,
+        });
+        res.json({
+            success: true,
+            message: `Cleanup completed: removed ${result.deletedTasksCount} expired task(s) and ${result.deletedAppointmentsCount} unreceived appointment(s).`,
+            ...result,
+        });
+    } catch (err) {
+        console.error("Error running manual schedule cleanup:", err);
+        res.status(500).json({ error: "Failed to clean up expired scheduled tasks", details: err.message });
+    }
+});
+
+// PATCH / PUT /api/schedules/:id - Update scheduled task
+const handleUpdateScheduleTask = async (req, res) => {
     const { id } = req.params;
     const {
         task_title,
@@ -294,7 +320,10 @@ router.patch("/:id", async (req, res) => {
         console.error("Error updating scheduled task:", err);
         res.status(500).json({ error: "Failed to update scheduled task", details: err.message });
     }
-});
+};
+
+router.patch("/:id", handleUpdateScheduleTask);
+router.put("/:id", handleUpdateScheduleTask);
 
 // DELETE /api/schedules/:id - Delete scheduled task (Admin only)
 router.delete("/:id", requireRole(["admin"]), async (req, res) => {

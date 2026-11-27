@@ -34,6 +34,7 @@ import { migrateSettingsAndTax } from "./migrate_settings.js";
 import { runAppointmentMigration } from "./migrate_appointments.js";
 import { runVehicleTypeMigration } from "./migrate_vehicle_type.js";
 import { runInventoryBatchesMigration } from "./migrate_inventory_batches.js";
+import { startScheduleCleanupJob } from "./services/scheduleCleanup.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, ".env") });
@@ -183,9 +184,14 @@ app.listen(port, "0.0.0.0", () => {
     migrateSettingsAndTax().catch((err) => {
         console.warn("⚠️ Automatic settings migration notice:", err.message);
     });
-    runAppointmentMigration().catch((err) => {
-        console.warn("⚠️ Automatic appointment migration notice:", err.message);
-    });
+    runAppointmentMigration()
+        .then(() => {
+            startScheduleCleanupJob();
+        })
+        .catch((err) => {
+            console.warn("⚠️ Automatic appointment migration notice:", err.message);
+            startScheduleCleanupJob();
+        });
     runVehicleTypeMigration().catch((err) => {
         console.warn("⚠️ Automatic vehicle type migration notice:", err.message);
     });

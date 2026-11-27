@@ -3,6 +3,7 @@ import pool from "../db.js";
 import { getCache, setCache, deleteCachePattern } from "../redis.js";
 import { authenticateToken, requireRole } from "../middleware/auth.js";
 import { toCents, fromCents, sumMonetary } from "../utils/financial.js";
+import { cleanupExpiredScheduledTasks } from "../services/scheduleCleanup.js";
 
 const router = express.Router();
 
@@ -11,6 +12,12 @@ router.use(authenticateToken);
 
 // GET /api/vehicles or /api/owner/vehicles - List all vehicles with owner, active work order, and service metrics
 router.get(["/", "/vehicles"], async (req, res) => {
+    try {
+        await cleanupExpiredScheduledTasks();
+    } catch (cleanupErr) {
+        console.warn("Notice: pre-fetch vehicles cleanup skipped:", cleanupErr.message);
+    }
+
     const { owner_id, search } = req.query;
     const role = (req.user?.role || "").toLowerCase();
     const isOwner = role === "owner" || role === "car_owner";
