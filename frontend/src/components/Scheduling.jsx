@@ -228,7 +228,9 @@ export default function Scheduling() {
             if (schedRes.ok) {
                 const schedJson = await schedRes.json();
                 if (schedJson.success && Array.isArray(schedJson.data)) {
-                    setScheduledTasks(schedJson.data.filter((t) => t.status !== 'cancelled'));
+                    setScheduledTasks(
+                        schedJson.data.filter((t) => t.status !== 'cancelled' && t.status !== 'completed')
+                    );
                 }
             }
 

@@ -83,7 +83,9 @@ export default function StaffSchedules() {
             if (schedRes.ok) {
                 const sJson = await schedRes.json();
                 if (sJson.success && Array.isArray(sJson.data)) {
-                    setScheduledTasks(sJson.data);
+                    setScheduledTasks(
+                        sJson.data.filter((t) => t.status !== 'cancelled' && t.status !== 'completed')
+                    );
                 }
             }
 

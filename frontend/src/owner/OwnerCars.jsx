@@ -88,8 +88,10 @@ export default function OwnerCars() {
             if (res.ok) {
                 const json = await res.json();
                 if (json.success && Array.isArray(json.data)) {
-                    // Filter out cancelled bookings so user sees active confirmed/pending ones
-                    setCustomerAppointments(json.data.filter((a) => a.status !== 'cancelled'));
+                    // Show only active workshop bookings (exclude cancelled, completed, and no_show)
+                    setCustomerAppointments(
+                        json.data.filter((a) => a.status === 'confirmed' || a.status === 'in_bay')
+                    );
                 }
             }
         } catch (err) {
