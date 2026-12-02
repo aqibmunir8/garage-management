@@ -283,7 +283,7 @@ async function runMigration() {
             // Insert Admin
             await client.query(`
                 INSERT INTO users (email, password, role, is_active)
-                VALUES ('waqas@gmail.com', $1, 'admin', TRUE);
+                VALUES ('aqib@gmail.com', $1, 'admin', TRUE);
             `, [adminHashed]);
 
             await client.query(`
