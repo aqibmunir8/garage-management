@@ -1,23 +1,10 @@
-/* Color Palette Variables */
-:root {
-    --bg-olive: #202b22;
-    --bg-olive-dark: #161e18;
-    --bg-olive-card: rgba(32, 43, 34, 0.85);
-    --accent-yellow: #ffd85f;
-    --accent-yellow-dark: #e6c14e;
-    --text-main: #f0f4f1;
-    --text-muted: #a3b1a6;
-    --border-glass: rgba(255, 216, 95, 0.15);
-    --status-success: #10b981;
-}
-
 /* Page Outer Layout */
 .owner-detail-layout {
     min-height: 100vh;
     min-height: 100dvh;
-    background-color: var(--bg-olive-dark);
+    background-color: #FFFFFF;
     color: var(--text-main);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     display: flex;
 }
 
@@ -34,9 +21,8 @@
 .detail-header {
     height: 64px;
     padding: 0 24px;
-    background-color: rgba(22, 30, 24, 0.9);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-glass);
+    background-color: var(--surface-sheet);
+border-bottom: 1px solid var(--border-glass);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -137,7 +123,7 @@
     padding: 0 18px;
     background-color: var(--accent-yellow);
     border: none;
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
     border-radius: 8px;
     font-size: 13px;
     font-weight: 700;
@@ -161,7 +147,7 @@
     gap: 24px;
     align-items: flex-start;
     position: relative;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-sheet);
 }
 
 .profile-avatar-box {
@@ -192,7 +178,7 @@
     background-color: var(--accent-yellow);
     border: 2px solid var(--bg-olive-dark);
     border-radius: 50%;
-    box-shadow: 0 0 8px rgba(255, 216, 95, 0.6);
+    box-shadow: 0 0 8px var(--accent-signal-border);
 }
 
 .profile-info-stack {
@@ -220,7 +206,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--accent-yellow);
     margin: 4px 0 0 0;
@@ -271,7 +257,7 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     display: flex;
     align-items: center;
@@ -285,7 +271,7 @@
 }
 
 .item-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
     color: var(--text-muted);
@@ -300,7 +286,7 @@
 }
 
 .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 /* Side Action Panel */
@@ -332,19 +318,19 @@
 }
 
 .secondary-btn:hover {
-    background-color: rgba(255, 216, 95, 0.08);
+    background-color: var(--accent-signal-soft);
     border-color: var(--accent-yellow);
 }
 
 .lifetime-value-box {
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 12px;
 }
 
 .value-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     color: var(--text-muted);
     letter-spacing: 0.05em;
@@ -376,7 +362,7 @@
     border: 1px solid var(--border-glass);
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 28px rgba(20, 25, 31, 0.08);
     height: 100%;
     box-sizing: border-box;
 }
@@ -409,7 +395,7 @@
 
 .small-action-link {
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     text-decoration: none;
     font-weight: 700;
@@ -427,7 +413,7 @@
 }
 
 .vehicle-item-card {
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 14px 16px;
@@ -454,8 +440,8 @@
 }
 
 .vehicle-plate-pill {
-    background-color: rgba(255, 216, 95, 0.12);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    background-color: var(--accent-signal-soft);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
     padding: 2px 8px;
     border-radius: 4px;
@@ -473,7 +459,7 @@
     justify-content: space-between;
     align-items: center;
     padding-top: 6px;
-    border-top: 1px solid rgba(255, 216, 95, 0.08);
+    border-top: 1px solid var(--accent-signal-soft);
 }
 
 .vehicle-id-sub {
@@ -487,7 +473,7 @@
     color: var(--accent-yellow);
     padding: 3px 8px;
     border-radius: 4px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 700;
     cursor: pointer;
@@ -499,12 +485,12 @@
 
 .quick-wo-btn:hover {
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
 }
 
 /* Owner Work Orders List */
 .owner-wo-item {
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 12px 16px;
@@ -517,7 +503,7 @@
 
 .owner-wo-item:hover {
     border-color: var(--accent-yellow);
-    background-color: rgba(32, 43, 34, 0.85);
+    background-color: var(--surface-sheet);
 }
 
 .wo-item-left {
@@ -553,31 +539,31 @@
     padding: 2px 8px;
     border-radius: 10px;
     font-size: 10px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
 }
 
 .pill-received {
     background-color: rgba(251, 191, 36, 0.15);
-    color: #fbbf24;
+    color: var(--status-warning);
     border: 1px solid rgba(251, 191, 36, 0.3);
 }
 
 .pill-diagnosed {
     background-color: rgba(56, 189, 248, 0.15);
-    color: #38bdf8;
+    color: var(--status-info);
     border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
 .pill-in_progress {
     background-color: rgba(16, 185, 129, 0.15);
-    color: #34d399;
+    color: var(--status-success);
     border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .pill-completed {
     background-color: rgba(168, 85, 247, 0.15);
-    color: #c084fc;
+    color: #7E22CE;
     border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
@@ -594,17 +580,17 @@
 }
 
 .badge-tier {
-    background-color: rgba(255, 216, 95, 0.15);
+    background-color: var(--accent-signal-soft);
     color: var(--accent-yellow);
     padding: 2px 6px;
     border-radius: 4px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
     font-size: 10px;
 }
 
 .account-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     padding: 2px 6px;
     border-radius: 4px;
@@ -612,7 +598,7 @@
 
 .tag-active {
     background-color: rgba(16, 185, 129, 0.15);
-    color: #34d399;
+    color: var(--status-success);
     border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
@@ -622,7 +608,7 @@
 }
 
 .profile-lifetime-box {
-    background-color: rgba(22, 30, 24, 0.7);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 10px;
     padding: 16px 20px;
@@ -634,7 +620,7 @@
 }
 
 .lifetime-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 9px;
     color: var(--text-muted);
     letter-spacing: 0.05em;
@@ -654,7 +640,7 @@
     text-align: center;
     padding: 36px 16px;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
 }
 
@@ -662,7 +648,7 @@
     padding: 12px 18px;
     border-radius: 8px;
     margin-bottom: 16px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
     animation: fadeIn 0.2s ease;
 }
@@ -703,5 +689,12 @@
 
     .contact-details-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Unified Tablet/Mobile Sidebar Collapse */
+@media (max-width: 1024px) {
+    .owner-detail-wrapper {
+        margin-left: 0;
     }
 }

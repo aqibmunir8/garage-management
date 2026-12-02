@@ -337,7 +337,7 @@ Precision Garage Workshop Management System`;
                             ) : (
                                 <div className="toolbar-tax-strip">
                                     <div className="tax-strip-label">
-                                        <span className="material-symbols-outlined" style={{ fontSize: '17px', color: '#ffd85f' }}>tune</span>
+                                        <span className="material-symbols-outlined" style={{ fontSize: '17px', color: '#D9480F' }}>tune</span>
                                         <span>VAT Tax Rate:</span>
                                     </div>
 

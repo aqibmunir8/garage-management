@@ -655,7 +655,7 @@ export default function Scheduling() {
                         borderRadius: '8px',
                         background: notification.type === 'error' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)',
                         border: `1px solid ${notification.type === 'error' ? 'rgba(239, 68, 68, 0.4)' : 'rgba(16, 185, 129, 0.4)'}`,
-                        color: notification.type === 'error' ? '#f87171' : '#34d399',
+                        color: notification.type === 'error' ? '#B91C1C' : '#15803D',
                         fontSize: '13px',
                         display: 'flex',
                         alignItems: 'center',
@@ -1080,7 +1080,7 @@ export default function Scheduling() {
                             <div className="form-group grid-full">
                                 <label>1. SELECT CAR (RECEIVED, DIAGNOSED, OR SCHEDULED) *</label>
                                 {eligibleWorkOrders.length === 0 ? (
-                                    <div style={{ padding: '16px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', color: '#f87171', fontSize: '13px' }}>
+                                    <div style={{ padding: '16px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', color: '#B91C1C', fontSize: '13px' }}>
                                         ⚠️ No cars currently eligible for appointment booking. Cars must be in intake before booking a bay appointment.
                                     </div>
                                 ) : (
@@ -1106,7 +1106,7 @@ export default function Scheduling() {
                                                             WO: {wo.work_order_id} • Owner: {wo.owner_name} {wo.initial_observations ? `• "${wo.initial_observations.slice(0, 45)}..."` : ''}
                                                         </div>
                                                         {isScheduled && (
-                                                            <div style={{ fontSize: '11px', color: '#34d399', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                                            <div style={{ fontSize: '11px', color: '#15803D', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                                                 <span>📅</span>
                                                                 <span>
                                                                     <strong>Scheduled:</strong> {wo.appointment_bay_name || wo.bay_assigned || 'Bay'}
@@ -1126,11 +1126,11 @@ export default function Scheduling() {
                                     <div style={{
                                         marginTop: '8px',
                                         padding: '10px 14px',
-                                        background: selectedWoObj.is_scheduled || selectedWoObj.status === 'scheduled' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(255, 216, 95, 0.1)',
-                                        border: `1px solid ${selectedWoObj.is_scheduled || selectedWoObj.status === 'scheduled' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(255, 216, 95, 0.2)'}`,
+                                        background: selectedWoObj.is_scheduled || selectedWoObj.status === 'scheduled' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(217, 72, 15, 0.25)',
+                                        border: `1px solid ${selectedWoObj.is_scheduled || selectedWoObj.status === 'scheduled' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(217, 72, 15, 0.25)'}`,
                                         borderRadius: '8px',
                                         fontSize: '12px',
-                                        color: selectedWoObj.is_scheduled || selectedWoObj.status === 'scheduled' ? '#34d399' : 'var(--accent-yellow)',
+                                        color: selectedWoObj.is_scheduled || selectedWoObj.status === 'scheduled' ? '#15803D' : 'var(--accent-yellow)',
                                         display: 'flex',
                                         alignItems: 'center',
                                         gap: '12px',
@@ -1317,17 +1317,17 @@ export default function Scheduling() {
                                 display: 'flex',
                                 justifyContent: 'space-between',
                                 alignItems: 'center',
-                                background: 'rgba(255, 216, 95, 0.08)',
-                                border: '1px solid rgba(255, 216, 95, 0.25)',
+                                background: 'var(--accent-signal-soft)',
+                                border: '1px solid var(--accent-signal-border)',
                                 borderRadius: '10px',
                                 padding: '12px 16px',
                                 marginBottom: '16px',
                             }}>
                                 <div>
-                                    <div style={{ fontSize: '13px', fontWeight: '800', color: '#ffd85f', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                        <span>⏰ Workshop Operating Shifts & Breaks</span>
+                                    <div style={{ fontSize: '13px', fontWeight: '700', color: '#D9480F', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                        <span>Workshop Operating Shifts & Breaks</span>
                                     </div>
-                                    <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '3px' }}>
+                                    <div style={{ fontSize: '11.5px', color: 'var(--ink-secondary)', marginTop: '3px' }}>
                                         Configure morning/evening shift windows and afternoon breaks in Workshop Settings
                                     </div>
                                 </div>
@@ -1335,12 +1335,15 @@ export default function Scheduling() {
                                     type="button"
                                     className="btn-modal-cancel"
                                     style={{
-                                        fontSize: '11px',
-                                        padding: '6px 14px',
-                                        background: '#ffd85f',
-                                        color: '#121814',
-                                        fontWeight: '800',
+                                        fontSize: '12px',
+                                        padding: '0 14px',
+                                        height: '36px',
+                                        background: '#D9480F',
+                                        color: '#FFFFFF',
+                                        fontWeight: '600',
                                         border: 'none',
+                                        borderRadius: '8px',
+                                        whiteSpace: 'nowrap',
                                         cursor: 'pointer',
                                     }}
                                     onClick={() => {

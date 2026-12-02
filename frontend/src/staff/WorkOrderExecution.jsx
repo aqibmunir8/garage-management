@@ -557,11 +557,11 @@ export default function WorkOrderExecution() {
                         {/* Interactive Status Pipeline Stepper */}
                         <div className="pipeline-stepper-card">
                             <div className="stepper-title-row">
-                                <span className="stepper-tag" style={{ color: order.status === 'completed' ? '#34d399' : undefined, fontWeight: order.status === 'completed' ? 700 : undefined }}>
+                                <span className="stepper-tag" style={{ color: order.status === 'completed' ? '#15803D' : undefined, fontWeight: order.status === 'completed' ? 700 : undefined }}>
                                     {order.status === 'completed' ? '🔒 CAR PICKED UP — STATUS PERMANENTLY LOCKED' : 'WORK ORDER REPAIR LIFECYCLE'}
                                 </span>
                                 <span className="current-status-text">
-                                    CURRENT STAGE: <strong style={{ color: order.status === 'completed' ? '#34d399' : undefined }}>{order.status.toUpperCase()}</strong>
+                                    CURRENT STAGE: <strong style={{ color: order.status === 'completed' ? '#15803D' : undefined }}>{order.status.toUpperCase()}</strong>
                                 </span>
                             </div>
 
@@ -834,7 +834,7 @@ export default function WorkOrderExecution() {
                                             <AddPhotoAlternateIcon className="card-icon" />
                                             <h3>Inspection Media & Vehicle Photos</h3>
                                             {order.media && order.media.length > 0 && (
-                                                <span className="count-pill font-mono" style={{ backgroundColor: 'rgba(255, 216, 95, 0.15)', color: 'var(--accent-yellow)', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 700 }}>
+                                                <span className="count-pill font-mono" style={{ backgroundColor: 'rgba(217, 72, 15, 0.25)', color: 'var(--accent-yellow)', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 700 }}>
                                                     {order.media.length}
                                                 </span>
                                             )}
@@ -1027,7 +1027,7 @@ export default function WorkOrderExecution() {
                                 <div className="form-group">
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                                         <label style={{ margin: 0 }}>SELECT FROM INVENTORY</label>
-                                        <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                                        <span style={{ fontSize: '11px', color: 'var(--ink-secondary)' }}>
                                             {inventoryItems.length} items available
                                         </span>
                                     </div>
@@ -1250,7 +1250,7 @@ export default function WorkOrderExecution() {
                                     )}
 
                                     {mediaFileError && (
-                                        <div style={{ color: '#f87171', fontSize: '11.5px', marginTop: '6px', fontFamily: 'monospace' }}>
+                                        <div style={{ color: '#B91C1C', fontSize: '11.5px', marginTop: '6px', fontFamily: 'monospace' }}>
                                             ⚠️ {mediaFileError}
                                         </div>
                                     )}
@@ -1281,7 +1281,7 @@ export default function WorkOrderExecution() {
                                         </div>
                                     )}
                                     {mediaFileError && (
-                                        <div style={{ color: '#f87171', fontSize: '11.5px', marginTop: '6px', fontFamily: 'monospace' }}>
+                                        <div style={{ color: '#B91C1C', fontSize: '11.5px', marginTop: '6px', fontFamily: 'monospace' }}>
                                             ⚠️ {mediaFileError}
                                         </div>
                                     )}
@@ -1423,7 +1423,7 @@ export default function WorkOrderExecution() {
                                         height: '36px',
                                         borderRadius: '8px',
                                         backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                                        color: '#f87171',
+                                        color: '#B91C1C',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
@@ -1432,7 +1432,7 @@ export default function WorkOrderExecution() {
                                     <WarningAmberIcon style={{ fontSize: '22px' }} />
                                 </div>
                                 <div>
-                                    <h3 style={{ margin: 0, fontSize: '17px', color: '#f0f4f1' }}>
+                                    <h3 style={{ margin: 0, fontSize: '17px', color: 'var(--ink-primary)' }}>
                                         Remove Attached Photo
                                     </h3>
                                     <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -1532,7 +1532,7 @@ export default function WorkOrderExecution() {
                                         height: '36px',
                                         borderRadius: '8px',
                                         backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                                        color: '#f87171',
+                                        color: '#B91C1C',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
@@ -1541,7 +1541,7 @@ export default function WorkOrderExecution() {
                                     <span className="material-symbols-outlined" style={{ fontSize: '22px' }}>warning</span>
                                 </div>
                                 <div>
-                                    <h3 style={{ margin: 0, fontSize: '17px', color: '#f0f4f1' }}>
+                                    <h3 style={{ margin: 0, fontSize: '17px', color: 'var(--ink-primary)' }}>
                                         Remove Line Item
                                     </h3>
                                     <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -1563,7 +1563,7 @@ export default function WorkOrderExecution() {
                         <div
                             style={{
                                 backgroundColor: 'rgba(0, 0, 0, 0.3)',
-                                border: '1px solid rgba(255, 216, 95, 0.15)',
+                                border: '1px solid rgba(217, 72, 15, 0.25)',
                                 borderRadius: '8px',
                                 padding: '14px',
                                 margin: '16px 0',
@@ -1577,7 +1577,7 @@ export default function WorkOrderExecution() {
                                     {formatCurrency(deleteItemTarget.total_price || 0)}
                                 </span>
                             </div>
-                            <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-main, #f0f4f1)', marginBottom: '4px' }}>
+                            <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-main, var(--ink-primary))', marginBottom: '4px' }}>
                                 {deleteItemTarget.description}
                             </div>
                             {deleteItemTarget.sku && (
@@ -1586,8 +1586,8 @@ export default function WorkOrderExecution() {
                                 </div>
                             )}
                             <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', gap: '16px', marginTop: '6px' }}>
-                                <span>Quantity / Hours: <strong style={{ color: '#fff' }}>{parseFloat(deleteItemTarget.quantity_or_hours).toFixed(2)}</strong></span>
-                                <span>Rate: <strong style={{ color: '#fff' }}>{formatCurrency(deleteItemTarget.unit_price)}</strong></span>
+                                <span>Quantity / Hours: <strong style={{ color: 'var(--ink-primary)' }}>{parseFloat(deleteItemTarget.quantity_or_hours).toFixed(2)}</strong></span>
+                                <span>Rate: <strong style={{ color: 'var(--ink-primary)' }}>{formatCurrency(deleteItemTarget.unit_price)}</strong></span>
                             </div>
                         </div>
 

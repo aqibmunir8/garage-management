@@ -1,64 +1,185 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
 :root {
-  --bg-olive-dark: #161e18;
-  --bg-olive-card: #1c261e;
-  --bg-olive-subtle: #212c23;
-  --text-main: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent-yellow: #ffd85f;
-  --accent-green: #10b981;
-  --accent-red: #ef4444;
-  --accent-blue: #3b82f6;
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glass-strong: rgba(255, 255, 255, 0.16);
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+  color-scheme: light;
+
+  /* ========================================================================
+     SERVICE-BAY BLUEPRINT & SIGNAL LEDGER DESIGN TOKENS
+     ======================================================================== */
+  /* Tier 1: Core Surfaces */
+  --surface-canvas: #EFF2F5;
+  --surface-sheet: #FFFFFF;
+  --surface-subtle: #F7F9FB;
+  --surface-muted: #E6EBF0;
+  --surface-elevated: #FFFFFF;
+
+  /* Tier 1b: Anodized Graphite Navigation Rail */
+  --rail-bg: #13171C;
+  --rail-surface: #1C222A;
+  --rail-border: #28303A;
+  --rail-text: #EEF2F6;
+  --rail-muted: #9AA6B5;
+
+  /* Tier 2: Ink & Borders */
+  --ink-primary: #14191F;
+  --ink-secondary: #4B5664;
+  --ink-tertiary: #667384;
+  --border-hairline: #D6DCE4;
+  --border-strong: #B8C2CE;
+
+  /* Tier 3: Signal Accent & Semantic Statuses */
+  --accent-signal: #D9480F;
+  --accent-signal-hover: #B83B0A;
+  --accent-signal-soft: #FFF1EB;
+  --accent-signal-border: #FDBA8C;
+  --accent-signal-ink: #FFFFFF;
+
+  --status-success: #15803D;
+  --status-success-bg: #ECFDF3;
+  --status-success-border: #BBF7D0;
+
+  --status-warning: #B45309;
+  --status-warning-bg: #FEF3C7;
+  --status-warning-border: #FDE68A;
+
+  --status-info: #0369A1;
+  --status-info-bg: #E0F2FE;
+  --status-info-border: #BAE6FD;
+
+  --status-error: #B91C1C;
+  --status-error-bg: #FEE2E2;
+  --status-error-border: #FECACA;
+
+  --status-cyan: #0F766E;
+  --status-cyan-bg: #CCFBF1;
+  --status-cyan-border: #99F6E4;
+
+  /* Tier 4: Typography & Elevation */
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --shadow-sheet: 0 1px 2px rgba(20, 25, 31, 0.04), 0 4px 12px rgba(20, 25, 31, 0.03);
+  --shadow-popover: 0 8px 24px rgba(20, 25, 31, 0.10), 0 2px 6px rgba(20, 25, 31, 0.05);
+  --shadow-card: var(--shadow-sheet);
+
+  --in-oklab: ;
+  /* Legacy Semantic Aliases (remapped for seamless app-wide cohesion) */
+  --bg-olive-dark: var(--surface-canvas);
+  --bg-olive: var(--surface-subtle);
+  --bg-olive-light: var(--surface-muted);
+  --bg-olive-card: var(--surface-sheet);
+  --bg-olive-subtle: var(--surface-subtle);
+  --text-main: var(--ink-primary);
+  --text-muted: var(--ink-secondary);
+  --accent-yellow: var(--accent-signal);
+  --accent-yellow-dark: var(--accent-signal-hover);
+  --accent-yellow-hover: var(--accent-signal-hover);
+  --accent-green: var(--status-success);
+  --accent-red: var(--status-error);
+  --accent-blue: var(--status-info);
+  --border-glass: var(--border-hairline);
+  --border-glass-strong: var(--border-strong);
 }
 
-html, body {
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+html,
+body {
   margin: 0;
   padding: 0;
-  background-color: #161e18;
-  background-color: var(--bg-olive-dark, #161e18);
-  color: #f1f5f9;
-  color: var(--text-main, #f1f5f9);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
-/* Global sleek dark scrollbars */
-*::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+img,
+video {
+  max-inline-size: 100%;
+  block-size: auto;
 }
 
-*::-webkit-scrollbar-track {
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, h4,
+.page-title,
+.header-title,
+.brand-name,
+.brand-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-mono,
+code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible visible focus indicators */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-signal);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .spinning-icon,
+  .loading-ring-outer,
+  .loading-ring-inner,
+  .loading-emblem-core,
+  .loading-shimmer-bar,
+  .loading-ambient-glow {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Clean Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
   background: transparent;
 }
 
-*::-webkit-scrollbar-thumb {
-  background: rgba(255, 216, 95, 0.18);
-  border-radius: 8px;
-  transition: background 0.2s ease;
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 25, 31, 0.18);
+  border-radius: 999px;
 }
 
-*::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 216, 95, 0.45);
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 25, 31, 0.34);
 }
 
-* {
+html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 216, 95, 0.2) transparent;
+  scrollbar-color: rgba(20, 25, 31, 0.22) transparent;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
-/* Global Animated Spinner & Loading Helper */
+/* Global Animated Spinner */
 .spinning-icon {
   display: inline-block !important;
   transform-origin: center center !important;
@@ -84,11 +205,8 @@ code {
 }
 
 /* ========================================================================== */
-/* UNIVERSAL TEXT & WIDGET / ICON ALIGNMENT                                  */
-/* Ensures icons, text, buttons, and badges align seamlessly across the app  */
+/* UNIVERSAL TEXT & ICON ALIGNMENT                                            */
 /* ========================================================================== */
-
-/* All Material Symbols & SVG icons - exact vertical optical centering */
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
@@ -109,7 +227,6 @@ code {
   flex-shrink: 0;
 }
 
-/* Material UI and general SVG icons */
 svg.MuiSvgIcon-root,
 .MuiSvgIcon-root {
   display: inline-flex !important;
@@ -119,7 +236,6 @@ svg.MuiSvgIcon-root,
   flex-shrink: 0;
 }
 
-/* Universal Button Widget & Text Alignment */
 button,
 .btn,
 .primary-btn,
@@ -135,11 +251,11 @@ button,
   align-items: center !important;
   justify-content: center !important;
   vertical-align: middle !important;
-  line-height: 1 !important;
+  line-height: 1.2 !important;
   box-sizing: border-box;
+  font-family: var(--font-sans);
 }
 
-/* Standard button icons */
 button > .material-symbols-outlined,
 .btn > .material-symbols-outlined,
 .primary-btn > .material-symbols-outlined,
@@ -150,9 +266,9 @@ button > .material-symbols-outlined,
 .filter-btn > .material-symbols-outlined,
 .see-full-log-btn > .material-symbols-outlined,
 .back-btn > .material-symbols-outlined {
-  font-size: 19px !important;
-  width: 19px !important;
-  height: 19px !important;
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
   line-height: 1 !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -162,7 +278,6 @@ button > .material-symbols-outlined,
   margin: 0 !important;
 }
 
-/* MUI icons inside buttons */
 button > .MuiSvgIcon-root,
 .btn > .MuiSvgIcon-root,
 .primary-btn > .MuiSvgIcon-root,
@@ -170,9 +285,9 @@ button > .MuiSvgIcon-root,
 .danger-btn > .MuiSvgIcon-root,
 .action-btn > .MuiSvgIcon-root,
 .tab-btn > .MuiSvgIcon-root {
-  font-size: 19px !important;
-  width: 19px !important;
-  height: 19px !important;
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -181,7 +296,6 @@ button > .MuiSvgIcon-root,
   margin: 0 !important;
 }
 
-/* Button direct text spans */
 button > span:not(.material-symbols-outlined),
 .btn > span:not(.material-symbols-outlined),
 .primary-btn > span:not(.material-symbols-outlined),
@@ -190,11 +304,10 @@ button > span:not(.material-symbols-outlined),
 .action-btn > span:not(.material-symbols-outlined) {
   display: inline-flex;
   align-items: center;
-  line-height: 1;
+  line-height: 1.2;
   vertical-align: middle;
 }
 
-/* Small button variants */
 .primary-btn-sm,
 .secondary-btn-sm,
 .secondary-btn-small,
@@ -204,7 +317,7 @@ button > span:not(.material-symbols-outlined),
   justify-content: center !important;
   gap: 6px !important;
   vertical-align: middle !important;
-  line-height: 1 !important;
+  line-height: 1.2 !important;
 }
 
 .primary-btn-sm > .material-symbols-outlined,
@@ -220,7 +333,7 @@ button > span:not(.material-symbols-outlined),
   line-height: 1 !important;
 }
 
-/* Universal Badges, Status Pills, and Tags */
+/* Badges, Status Pills, and Tags */
 .badge,
 .status-badge,
 .tag,
@@ -231,7 +344,7 @@ button > span:not(.material-symbols-outlined),
   justify-content: center !important;
   gap: 5px !important;
   vertical-align: middle !important;
-  line-height: 1 !important;
+  line-height: 1.2 !important;
   box-sizing: border-box;
 }
 
@@ -239,27 +352,22 @@ button > span:not(.material-symbols-outlined),
 .status-badge > .material-symbols-outlined,
 .tag > .material-symbols-outlined,
 .status-pill > .material-symbols-outlined,
-.meta-pill > .material-symbols-outlined {
+.meta-pill > .material-symbols-outlined,
+.badge > .MuiSvgIcon-root,
+.status-badge > .MuiSvgIcon-root {
   font-size: 14px !important;
   width: 14px !important;
   height: 14px !important;
   line-height: 1 !important;
 }
 
-.badge > .MuiSvgIcon-root,
-.status-badge > .MuiSvgIcon-root {
-  font-size: 14px !important;
-  width: 14px !important;
-  height: 14px !important;
-}
-
-/* Universal Header Search Box & Bar */
+/* Universal Header Search Bar */
 .search-box,
 .header-search,
 .search-bar {
   position: relative !important;
   width: 100% !important;
-  max-width: 480px !important;
+  max-width: 460px !important;
   display: flex !important;
   align-items: center !important;
 }
@@ -268,35 +376,41 @@ button > span:not(.material-symbols-outlined),
 .header-search input,
 .search-bar input {
   width: 100% !important;
-  height: 40px !important;
-  background-color: var(--bg-olive, #202b22) !important;
-  border: 1px solid var(--border-glass, rgba(255, 216, 95, 0.15)) !important;
-  border-radius: 20px !important;
-  padding-left: 42px !important;
+  min-height: 40px !important;
+  background-color: var(--surface-subtle) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 10px !important;
+  padding-left: 40px !important;
   padding-right: 48px !important;
-  color: var(--text-main, #f0f4f1) !important;
-  font-size: 13px !important;
-  outline: none !important;
+  color: var(--ink-primary) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
   box-sizing: border-box !important;
-  transition: all 0.2s ease !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.search-box input::placeholder,
+.header-search input::placeholder,
+.search-bar input::placeholder {
+  color: var(--ink-tertiary) !important;
 }
 
 .search-box input:focus,
 .header-search input:focus,
 .search-bar input:focus {
-  border-color: var(--accent-yellow, #ffd85f) !important;
-  background-color: rgba(32, 43, 34, 0.95) !important;
-  box-shadow: 0 0 12px rgba(255, 216, 95, 0.25) !important;
+  border-color: var(--accent-signal) !important;
+  background-color: var(--surface-sheet) !important;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent-signal) 14%, transparent) !important;
 }
 
 .search-box .search-icon,
 .header-search .search-icon,
 .search-bar .search-icon {
   position: absolute !important;
-  left: 14px !important;
+  left: 13px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  color: var(--text-muted, #a3b1a6) !important;
+  color: var(--ink-tertiary) !important;
   font-size: 18px !important;
   width: 18px !important;
   height: 18px !important;
@@ -305,7 +419,6 @@ button > span:not(.material-symbols-outlined),
   margin: 0 !important;
 }
 
-/* In-form search inputs */
 .search-input-wrapper {
   display: flex !important;
   align-items: center !important;
@@ -323,18 +436,21 @@ button > span:not(.material-symbols-outlined),
   vertical-align: middle !important;
 }
 
-/* Mobile Menu Button - Hidden on desktop (> 768px), visible on mobile */
+/* Mobile Menu Button */
 .mobile-menu-btn {
   display: none !important;
   background: none;
-  border: none;
-  color: var(--text-main, #f0f4f1);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
   cursor: pointer;
   padding: 8px;
   border-radius: 8px;
+  min-width: 40px;
+  min-height: 40px;
+  flex-shrink: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .mobile-menu-btn {
     display: inline-flex !important;
     align-items: center !important;
@@ -342,3 +458,18 @@ button > span:not(.material-symbols-outlined),
   }
 }
 
+@media (pointer: coarse) {
+  :where(button:not(.badge, .status-badge, .tag, .status-pill, .meta-pill, .search-clear-btn), select, input:not([type="checkbox"], [type="radio"]), .nav-item) {
+    min-block-size: 44px;
+  }
+}
+
+/* Shared Table Polish */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  text-wrap: balance;
+}

@@ -45,13 +45,13 @@ export function RouteLoadingFallback() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: 'var(--bg-olive-dark, #161e18)',
+            backgroundColor: 'var(--surface-canvas, #EFF2F5)',
         }}>
             <StyledLoading
-                message="LOADING PRECISION GARAGE..."
-                subtitle="Initializing workshop portal modules and secure sessions"
+                message="Loading Precision Garage"
+                subtitle="Initializing workshop portal modules and session state"
                 icon="speed"
-                badge="System Boot"
+                badge="Workshop System"
                 variant="fullscreen"
                 size="lg"
             />

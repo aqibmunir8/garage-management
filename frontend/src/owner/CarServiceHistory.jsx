@@ -244,7 +244,7 @@ export default function CarServiceHistory() {
                                         </div>
                                         <div className="hero-stat-item">
                                             <span className="hero-stat-lbl">Current Garage Status</span>
-                                            <span className="hero-stat-val font-mono" style={{ color: historyData.hasActiveOrder ? '#fbbf24' : '#10b981', fontSize: '15px' }}>
+                                            <span className="hero-stat-val font-mono" style={{ color: historyData.hasActiveOrder ? '#B45309' : '#10b981', fontSize: '15px' }}>
                                                 {historyData.hasActiveOrder ? `IN REPAIR (${historyData.activeStatus.toUpperCase()})` : 'ALL JOBS COMPLETE'}
                                             </span>
                                         </div>

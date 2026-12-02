@@ -196,7 +196,7 @@ export default function PartPriceGraphModal({
                             </h3>
                             <p className="part-graph-subtitle">
                                 Multi-Batch Cost & Price Evolution Under Same SKU • Active Strategy:{' '}
-                                <strong style={{ color: '#ffd85f' }}>{activeMethod.toUpperCase()}</strong>
+                                <strong style={{ color: '#D9480F' }}>{activeMethod.toUpperCase()}</strong>
                             </p>
                         </div>
                     </div>
@@ -219,7 +219,7 @@ export default function PartPriceGraphModal({
                             />
                         </div>
                     ) : error ? (
-                        <div style={{ padding: '40px 20px', textAlign: 'center', color: '#f87171' }}>
+                        <div style={{ padding: '40px 20px', textAlign: 'center', color: '#B91C1C' }}>
                             <p>Error: {error}</p>
                             <button
                                 type="button"
@@ -236,7 +236,7 @@ export default function PartPriceGraphModal({
                             <div className="part-graph-stats-row">
                                 <div className="part-stat-mini-card active-selling">
                                     <span className="part-stat-label">Next Selling Rate</span>
-                                    <span className="part-stat-val" style={{ color: '#ffd85f' }}>
+                                    <span className="part-stat-val" style={{ color: '#D9480F' }}>
                                         {formatCurrency(stats?.next_selling_price ?? part?.selling_price)}
                                     </span>
                                     <span className="part-stat-sub">
@@ -246,7 +246,7 @@ export default function PartPriceGraphModal({
 
                                 <div className="part-stat-mini-card">
                                     <span className="part-stat-label">Next Cost / Unit</span>
-                                    <span className="part-stat-val" style={{ color: '#38bdf8' }}>
+                                    <span className="part-stat-val" style={{ color: '#0369A1' }}>
                                         {formatCurrency(stats?.next_cost_price ?? part?.unit_cost)}
                                     </span>
                                     <span className="part-stat-sub">
@@ -266,9 +266,9 @@ export default function PartPriceGraphModal({
 
                                 <div className="part-stat-mini-card">
                                     <span className="part-stat-label">Active Batches</span>
-                                    <span className="part-stat-val" style={{ color: '#34d399' }}>
+                                    <span className="part-stat-val" style={{ color: '#15803D' }}>
                                         {stats?.active_batches_count ?? 1}
-                                        <span style={{ fontSize: '13px', color: '#94a3b8', fontWeight: 500 }}>
+                                        <span style={{ fontSize: '13px', color: 'var(--ink-secondary)', fontWeight: 500 }}>
                                             {' '}
                                             / {stats?.total_batches_count ?? 1}
                                         </span>
@@ -283,7 +283,7 @@ export default function PartPriceGraphModal({
                             <div className="chart-container-card">
                                 <div className="chart-header-row">
                                     <div className="chart-title-wrap">
-                                        <ShowChartIcon style={{ fontSize: '18px', color: '#ffd85f' }} />
+                                        <ShowChartIcon style={{ fontSize: '18px', color: '#D9480F' }} />
                                         <h4>Price History & Margin Trends</h4>
                                     </div>
 
@@ -338,14 +338,14 @@ export default function PartPriceGraphModal({
                                             <defs>
                                                 {/* Selling Price Gradient */}
                                                 <linearGradient id="sellingGradient" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0%" stopColor="#ffd85f" stopOpacity="0.28" />
-                                                    <stop offset="100%" stopColor="#ffd85f" stopOpacity="0.0" />
+                                                    <stop offset="0%" stopColor="#D9480F" stopOpacity="0.28" />
+                                                    <stop offset="100%" stopColor="#D9480F" stopOpacity="0.0" />
                                                 </linearGradient>
 
                                                 {/* Cost Price Gradient */}
                                                 <linearGradient id="costGradient" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.22" />
-                                                    <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.0" />
+                                                    <stop offset="0%" stopColor="#0369A1" stopOpacity="0.22" />
+                                                    <stop offset="100%" stopColor="#0369A1" stopOpacity="0.0" />
                                                 </linearGradient>
                                             </defs>
 
@@ -365,7 +365,7 @@ export default function PartPriceGraphModal({
                                                         y={tick.y + 4}
                                                         fill="#64748b"
                                                         fontSize="10"
-                                                        fontFamily="'JetBrains Mono', monospace"
+                                                        fontFamily="var(--font-mono)"
                                                         textAnchor="end"
                                                     >
                                                         {formatCurrency(Math.round(tick.val), { decimals: 0 })}
@@ -386,7 +386,7 @@ export default function PartPriceGraphModal({
                                                 <path
                                                     d={graphData.sellingPath}
                                                     fill="none"
-                                                    stroke="#ffd85f"
+                                                    stroke="#D9480F"
                                                     strokeWidth="2.5"
                                                     strokeLinecap="round"
                                                     strokeLinejoin="round"
@@ -396,7 +396,7 @@ export default function PartPriceGraphModal({
                                                 <path
                                                     d={graphData.costPath}
                                                     fill="none"
-                                                    stroke="#38bdf8"
+                                                    stroke="#0369A1"
                                                     strokeWidth="2"
                                                     strokeLinecap="round"
                                                     strokeLinejoin="round"
@@ -412,9 +412,9 @@ export default function PartPriceGraphModal({
                                                         <text
                                                             x={pt.x}
                                                             y={graphData.height - 10}
-                                                            fill="#94a3b8"
+                                                            fill="var(--ink-secondary)"
                                                             fontSize="10"
-                                                            fontFamily="'JetBrains Mono', monospace"
+                                                            fontFamily="var(--font-mono)"
                                                             textAnchor="middle"
                                                         >
                                                             {pt.shortDate}
@@ -426,8 +426,8 @@ export default function PartPriceGraphModal({
                                                                 cx={pt.x}
                                                                 cy={pt.sellingY}
                                                                 r="5.5"
-                                                                fill="#ffd85f"
-                                                                stroke="#121814"
+                                                                fill="#D9480F"
+                                                                stroke="#FFFFFF"
                                                                 strokeWidth="2"
                                                                 style={{ cursor: 'pointer' }}
                                                                 onMouseEnter={() => setHoveredNode(pt)}
@@ -440,8 +440,8 @@ export default function PartPriceGraphModal({
                                                                 cx={pt.x}
                                                                 cy={pt.costY}
                                                                 r="4.5"
-                                                                fill="#38bdf8"
-                                                                stroke="#121814"
+                                                                fill="#0369A1"
+                                                                stroke="#FFFFFF"
                                                                 strokeWidth="2"
                                                                 style={{ cursor: 'pointer' }}
                                                                 onMouseEnter={() => setHoveredNode(pt)}
@@ -459,13 +459,13 @@ export default function PartPriceGraphModal({
                                                     📅 {hoveredNode.dateLabel} • {hoveredNode.batchNumber}
                                                 </span>
                                                 <div className="tooltip-metric-row">
-                                                    <span style={{ color: '#ffd85f' }}>Selling Price:</span>
+                                                    <span style={{ color: '#D9480F' }}>Selling Price:</span>
                                                     <strong className="font-mono">
                                                         {formatCurrency(hoveredNode.sellingPrice)}
                                                     </strong>
                                                 </div>
                                                 <div className="tooltip-metric-row">
-                                                    <span style={{ color: '#38bdf8' }}>Purchase Cost:</span>
+                                                    <span style={{ color: '#0369A1' }}>Purchase Cost:</span>
                                                     <strong className="font-mono">
                                                         {formatCurrency(hoveredNode.costPrice)}
                                                     </strong>
@@ -474,13 +474,13 @@ export default function PartPriceGraphModal({
                                                     className="tooltip-metric-row"
                                                     style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '3px' }}
                                                 >
-                                                    <span style={{ color: '#34d399' }}>Margin:</span>
-                                                    <strong className="font-mono" style={{ color: '#34d399' }}>
+                                                    <span style={{ color: '#15803D' }}>Margin:</span>
+                                                    <strong className="font-mono" style={{ color: '#15803D' }}>
                                                         +{formatCurrency(hoveredNode.profitMargin)} ({hoveredNode.marginPercent}%)
                                                     </strong>
                                                 </div>
                                                 {hoveredNode.notes && (
-                                                    <span style={{ fontSize: '10.5px', color: '#94a3b8', fontStyle: 'italic' }}>
+                                                    <span style={{ fontSize: '10.5px', color: 'var(--ink-secondary)', fontStyle: 'italic' }}>
                                                         {hoveredNode.notes}
                                                     </span>
                                                 )}
@@ -494,10 +494,10 @@ export default function PartPriceGraphModal({
                             <div className="batches-breakdown-card">
                                 <div className="batches-card-header">
                                     <div className="batches-card-title-group">
-                                        <Inventory2Icon style={{ fontSize: '18px', color: '#ffd85f' }} />
+                                        <Inventory2Icon style={{ fontSize: '18px', color: '#D9480F' }} />
                                         <h4>Stock Batches Matrix Under Same SKU</h4>
                                     </div>
-                                    <span style={{ fontSize: '11px', color: '#94a3b8', fontFamily: "'JetBrains Mono', monospace" }}>
+                                    <span style={{ fontSize: '11px', color: 'var(--ink-secondary)', fontFamily: "var(--font-mono)" }}>
                                         {batches.length} BATCH{batches.length === 1 ? '' : 'ES'} REGISTERED
                                     </span>
                                 </div>
@@ -519,7 +519,7 @@ export default function PartPriceGraphModal({
                                         <tbody>
                                             {batches.length === 0 ? (
                                                 <tr>
-                                                    <td colSpan="8" style={{ textAlign: 'center', padding: '24px', color: '#94a3b8' }}>
+                                                    <td colSpan="8" style={{ textAlign: 'center', padding: '24px', color: 'var(--ink-secondary)' }}>
                                                         No batches recorded yet. Restock this part to create its first batch.
                                                     </td>
                                                 </tr>
@@ -537,7 +537,7 @@ export default function PartPriceGraphModal({
                                                             key={b.batch_id}
                                                             className={isNext ? 'batch-row-next-sell' : ''}
                                                         >
-                                                            <td className="font-mono" style={{ fontWeight: 700, color: '#ffffff' }}>
+                                                            <td className="font-mono" style={{ fontWeight: 700, color: 'var(--ink-primary)' }}>
                                                                 {b.batch_number}
                                                             </td>
                                                             <td className="text-muted font-mono" style={{ fontSize: '11.5px' }}>
@@ -551,13 +551,13 @@ export default function PartPriceGraphModal({
                                                                 <span style={{ fontWeight: 700, color: b.quantity_remaining > 0 ? '#ffffff' : '#64748b' }}>
                                                                     {b.quantity_remaining}
                                                                 </span>
-                                                                <span style={{ color: '#94a3b8', fontSize: '11px' }}> / {b.quantity_received}</span>
+                                                                <span style={{ color: 'var(--ink-secondary)', fontSize: '11px' }}> / {b.quantity_received}</span>
                                                                 <div className="batch-progress-bar-bg" style={{ marginLeft: 'auto' }}>
                                                                     <div
                                                                         className="batch-progress-bar-fill"
                                                                         style={{
                                                                             width: `${percentRemaining}%`,
-                                                                            backgroundColor: percentRemaining <= 0 ? '#475569' : percentRemaining <= 25 ? '#fbbf24' : '#10b981',
+                                                                            backgroundColor: percentRemaining <= 0 ? '#475569' : percentRemaining <= 25 ? '#B45309' : '#10b981',
                                                                         }}
                                                                     />
                                                                 </div>
@@ -565,11 +565,11 @@ export default function PartPriceGraphModal({
                                                             <td className="text-right font-mono text-muted">
                                                                 {formatCurrency(b.unit_cost)}
                                                             </td>
-                                                            <td className="text-right font-mono" style={{ color: '#ffd85f', fontWeight: 700 }}>
+                                                            <td className="text-right font-mono" style={{ color: '#D9480F', fontWeight: 700 }}>
                                                                 {formatCurrency(b.selling_price)}
                                                             </td>
-                                                            <td className="text-right font-mono" style={{ color: '#34d399' }}>
-                                                                +{formatCurrency(margin)} <span style={{ fontSize: '10px', color: '#94a3b8' }}>({marginPct}%)</span>
+                                                            <td className="text-right font-mono" style={{ color: '#15803D' }}>
+                                                                +{formatCurrency(margin)} <span style={{ fontSize: '10px', color: 'var(--ink-secondary)' }}>({marginPct}%)</span>
                                                             </td>
                                                             <td className="text-center">
                                                                 {b.status === 'depleted' ? (
@@ -587,7 +587,7 @@ export default function PartPriceGraphModal({
                                                                         <span>NEXT TO SELL ({activeMethod.toUpperCase()})</span>
                                                                     </span>
                                                                 ) : b.quantity_remaining > 0 ? (
-                                                                    <span style={{ fontSize: '11px', color: '#94a3b8' }}>In Queue</span>
+                                                                    <span style={{ fontSize: '11px', color: 'var(--ink-secondary)' }}>In Queue</span>
                                                                 ) : (
                                                                     <span style={{ fontSize: '11px', color: '#475569' }}>Sold Out</span>
                                                                 )}

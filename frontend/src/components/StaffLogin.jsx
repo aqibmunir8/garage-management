@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import CarRepairIcon from '@mui/icons-material/CarRepair';
 import { useAuth } from '../context/AuthContext';
 import './css/StaffLogin.css';
 import { API_BASE_URL } from '../config/api';
@@ -7,36 +8,27 @@ import { API_BASE_URL } from '../config/api';
 const DEMO_ACCOUNTS = [
     {
         roleKey: 'admin',
-        roleBadge: 'ADMINISTRATOR',
-        badgeColor: '#38bdf8',
-        badgeBg: 'rgba(56, 189, 248, 0.15)',
+        roleLabel: 'Admin',
         icon: 'admin_panel_settings',
-        name: 'System Admin',
-        email: 'admin@precision.garage',
+        name: 'Workshop Admin',
+        email: 'aqib@gmail.com',
         password: 'admin123',
-        description: 'Full garage control, inventory, invoices, telemetry & user management.',
     },
     {
         roleKey: 'staff',
-        roleBadge: 'MASTER TECHNICIAN',
-        badgeColor: '#fbbf24',
-        badgeBg: 'rgba(251, 191, 36, 0.15)',
+        roleLabel: 'Technician',
         icon: 'construction',
         name: 'Marcus Vance',
         email: 'marcus@gmail.com',
         password: 'password123',
-        description: 'Live job cards, vehicle diagnostics, repair timers & bay tasks.',
     },
     {
         roleKey: 'owner',
-        roleBadge: 'CAR OWNER',
-        badgeColor: '#34d399',
-        badgeBg: 'rgba(52, 211, 153, 0.15)',
+        roleLabel: 'Car Owner',
         icon: 'directions_car',
-        name: 'Kashif Ali (VIP)',
+        name: 'Kashif Ali',
         email: 'kashinat@gmail.com',
         password: 'password123',
-        description: 'Real-time vehicle repair timeline, service history & digital receipts.',
     },
 ];
 
@@ -49,7 +41,6 @@ export default function StaffLogin() {
     });
     const [isLoading, setIsLoading] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
-    const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -83,17 +74,15 @@ export default function StaffLogin() {
 
             if (!res.ok || !json?.success) {
                 const fallbackMsg = res.status >= 502
-                    ? `Authentication server temporarily unavailable (HTTP ${res.status}). If deployed on Render, it may be waking up—please retry.`
-                    : 'Authentication failed. Please check your credentials.';
+                    ? `Authentication server temporarily unavailable (HTTP ${res.status}). Retry in a moment.`
+                    : 'Sign-in failed. Check your email address and password.';
                 setErrorMsg(json?.error || fallbackMsg);
                 setIsLoading(false);
                 return;
             }
 
-            // Save user and token in AuthContext & LocalStorage
             login(json.user, json.token);
 
-            // Role-based Redirection
             const rawRole = (json.user.role || '').toLowerCase();
             if (rawRole === 'admin') {
                 navigate('/dashboard', { replace: true });
@@ -106,7 +95,7 @@ export default function StaffLogin() {
             }
         } catch (err) {
             console.error('Login network error:', err);
-            setErrorMsg('Unable to connect to garage authentication server.');
+            setErrorMsg('Cannot reach the workshop server. Verify the backend is running.');
         } finally {
             setIsLoading(false);
         }
@@ -117,168 +106,136 @@ export default function StaffLogin() {
         performLogin(formData.email, formData.password);
     };
 
-    const handleSelectDemoAccount = (acc, autoSubmit = true) => {
+    const handleSelectDemoAccount = (acc) => {
         setFormData({
             email: acc.email,
             password: acc.password,
         });
-        setIsDemoModalOpen(false);
-
-        if (autoSubmit) {
-            performLogin(acc.email, acc.password);
-        }
+        performLogin(acc.email, acc.password);
     };
 
     return (
         <div className="login-wrapper">
-            {/* Main Login Card */}
-            <main className="login-card">
-                {/* Brand Header */}
-                <header className="login-header">
-                    <div className="brand-icon">
-                        <span className="material-symbols-outlined">car_repair</span>
+            <section className="login-showcase" aria-label="Workshop overview">
+                <div className="showcase-brand">
+                    <div className="showcase-mark" aria-hidden="true">
+                        <CarRepairIcon style={{ fontSize: '23px' }} />
                     </div>
-                    <h1 className="brand-title">Precision Garage</h1>
-                    <p className="brand-subtitle">Unified Portal Authorization (Admin, Staff & Owners)</p>
-                </header>
+                    <span className="showcase-brand-name">Precision Garage</span>
+                </div>
 
-                {/* Error Notice */}
-                {errorMsg && (
-                    <div className="login-error-notice">
-                        <span className="material-symbols-outlined icon-sm">warning</span>
-                        <span>{errorMsg}</span>
-                    </div>
-                )}
+                <div className="showcase-hero">
+                    <h1 className="showcase-headline">
+                        Workshop control, from intake bay to final invoice.
+                    </h1>
+                    <p className="showcase-copy">
+                        Track active work orders, assign service bays, monitor parts batches, and share transparent repair timelines with vehicle owners.
+                    </p>
 
-                {/* Login Form */}
-                <form className="login-form" onSubmit={handleSubmit}>
-                    {/* Email / Username */}
-                    <div className="form-group">
-                        <label htmlFor="email">
-                            <span className="material-symbols-outlined icon-sm">badge</span>
-                            Account Email Address
-                        </label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="admin@precision.garage, staff or owner email..."
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                            autoComplete="username"
-                        />
-                    </div>
-
-                    {/* Password */}
-                    <div className="form-group">
-                        <div className="label-wrapper">
-                            <label htmlFor="password">
-                                <span className="material-symbols-outlined icon-sm">lock</span>
-                                Passcode
-                            </label>
+                    <div className="showcase-specs">
+                        <div className="spec-cell">
+                            <span className="spec-value">Live Bays</span>
+                            <span className="spec-label">Intake, diagnosis, repair, and handover tracking</span>
                         </div>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="••••••••"
-                            value={formData.password}
-                            onChange={handleChange}
-                            required
-                            autoComplete="current-password"
-                        />
+                        <div className="spec-cell">
+                            <span className="spec-value">FIFO / LIFO</span>
+                            <span className="spec-label">Batch-level parts stock and cost valuation</span>
+                        </div>
+                        <div className="spec-cell">
+                            <span className="spec-value">Tax Invoices</span>
+                            <span className="spec-label">Itemized parts, labor hours, and print PDFs</span>
+                        </div>
                     </div>
+                </div>
 
-                    {/* Submit Action */}
-                    <button type="submit" className="submit-btn" disabled={isLoading}>
-                        <span className="material-symbols-outlined icon-sm">
-                            {isLoading ? 'hourglass_top' : 'login'}
-                        </span>
-                        <span>{isLoading ? 'Verifying Credentials...' : 'Sign In to Portal'}</span>
-                    </button>
-                </form>
+                <div className="showcase-foot">
+                    <span className="showcase-accent-rule" aria-hidden="true" />
+                    <span>Unified portal for admins, technicians, and vehicle owners</span>
+                </div>
+            </section>
 
-                {/* Technical Footer */}
-                <footer className="login-footer">
-                    <p>ROLE RECOGNITION: ADMIN • STAFF • CAR OWNER</p>
-                </footer>
-            </main>
+            <main className="login-panel">
+                <div className="login-card">
+                    <header className="login-header">
+                        <h2 className="brand-title">Sign in</h2>
+                        <p className="brand-subtitle">Enter your workshop credentials to open your portal.</p>
+                    </header>
 
-            {/* ==================================================== */}
-            {/* FLOATING QUICK DEMO LOGINS BUTTON & POPUP WIDGET     */}
-            {/* ==================================================== */}
-            <aside className="demo-floating-container" aria-label="Demo Quick Access">
-                <button
-                    type="button"
-                    className={`demo-fab-btn ${isDemoModalOpen ? 'active' : ''}`}
-                    onClick={() => setIsDemoModalOpen(!isDemoModalOpen)}
-                    title="Quick Demo Accounts"
-                >
-                    <span className="demo-fab-pulse"></span>
-                    <span className="material-symbols-outlined demo-fab-icon">bolt</span>
-                    <span className="demo-fab-text">Quick Demo Logins</span>
-                </button>
+                    {errorMsg && (
+                        <div className="login-error-notice" role="alert">
+                            <span className="material-symbols-outlined" aria-hidden="true" style={{ fontSize: '18px' }}>error</span>
+                            <span>{errorMsg}</span>
+                        </div>
+                    )}
 
-                {isDemoModalOpen && (
-                    <div className="demo-popover animate-fade-in">
-                        <div className="demo-popover-header">
-                            <div className="demo-popover-title">
-                                <span className="material-symbols-outlined text-yellow">key</span>
-                                <div>
-                                    <h3>Demo Credentials</h3>
-                                    <p>Select any role to autofill & log in immediately</p>
-                                </div>
-                            </div>
-                            <button
-                                type="button"
-                                className="demo-close-btn"
-                                onClick={() => setIsDemoModalOpen(false)}
-                                aria-label="Close"
-                            >
-                                <span className="material-symbols-outlined">close</span>
-                            </button>
+                    <form className="login-form" onSubmit={handleSubmit}>
+                        <div className="form-group">
+                            <label htmlFor="email">Email address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="name@precision.garage"
+                                value={formData.email}
+                                onChange={handleChange}
+                                required
+                                autoComplete="username"
+                            />
                         </div>
 
-                        <div className="demo-cards-list">
+                        <div className="form-group">
+                            <label htmlFor="password">Password</label>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                required
+                                autoComplete="current-password"
+                            />
+                        </div>
+
+                        <button type="submit" className="submit-btn" disabled={isLoading}>
+                            <span className="material-symbols-outlined" aria-hidden="true" style={{ fontSize: '18px' }}>
+                                {isLoading ? 'hourglass_top' : 'login'}
+                            </span>
+                            <span>{isLoading ? 'Signing in...' : 'Sign in to workshop'}</span>
+                        </button>
+                    </form>
+
+                    <div className="demo-inline-section">
+                        <div className="demo-inline-heading">
+                            <h3 className="demo-inline-title">Demo accounts</h3>
+                            <span className="demo-inline-hint">Click to sign in</span>
+                        </div>
+
+                        <div className="demo-inline-list">
                             {DEMO_ACCOUNTS.map((acc) => (
-                                <div
+                                <button
                                     key={acc.roleKey}
-                                    className="demo-account-card"
-                                    onClick={() => handleSelectDemoAccount(acc, true)}
+                                    type="button"
+                                    className="demo-account-btn"
+                                    disabled={isLoading}
+                                    onClick={() => handleSelectDemoAccount(acc)}
                                 >
-                                    <div className="demo-card-top">
-                                        <div
-                                            className="demo-role-badge"
-                                            style={{
-                                                color: acc.badgeColor,
-                                                backgroundColor: acc.badgeBg,
-                                                borderColor: acc.badgeColor,
-                                            }}
-                                        >
-                                            <span className="material-symbols-outlined icon-xs">{acc.icon}</span>
-                                            <span>{acc.roleBadge}</span>
-                                        </div>
-                                        <span className="demo-1click-label">
-                                            1-Click Login →
+                                    <div className="demo-account-left">
+                                        <span className={`demo-role-icon role-${acc.roleKey}`} aria-hidden="true">
+                                            <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>{acc.icon}</span>
+                                        </span>
+                                        <span className="demo-account-meta">
+                                            <span className="demo-account-name">{acc.name}</span>
+                                            <span className="demo-account-email">{acc.email}</span>
                                         </span>
                                     </div>
-
-                                    <div className="demo-card-body">
-                                        <div className="demo-account-name">{acc.name}</div>
-                                        <div className="demo-account-email font-mono">{acc.email}</div>
-                                        <div className="demo-account-desc">{acc.description}</div>
-                                    </div>
-                                </div>
+                                    <span className="demo-role-tag">{acc.roleLabel}</span>
+                                </button>
                             ))}
                         </div>
-
-                        <div className="demo-popover-footer">
-                            <span>Password for all demo accounts: <code>admin123</code> / <code>password123</code></span>
-                        </div>
                     </div>
-                )}
-            </aside>
+                </div>
+            </main>
         </div>
     );
 }

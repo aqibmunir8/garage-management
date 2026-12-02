@@ -52,14 +52,14 @@ export class ErrorBoundary extends React.Component {
                         <h2 style={{
                             fontSize: '20px',
                             fontWeight: '700',
-                            color: '#f87171',
+                            color: '#B91C1C',
                             marginBottom: '12px',
                         }}>
                             Application Error Occurred
                         </h2>
                         <p style={{
                             fontSize: '14px',
-                            color: '#94a3b8',
+                            color: 'var(--ink-secondary)',
                             lineHeight: '1.6',
                             marginBottom: '24px',
                         }}>
@@ -73,7 +73,7 @@ export class ErrorBoundary extends React.Component {
                                 padding: '12px',
                                 fontSize: '12px',
                                 color: '#fca5a5',
-                                fontFamily: "'JetBrains Mono', monospace",
+                                fontFamily: "var(--font-mono)",
                                 textAlign: 'left',
                                 marginBottom: '24px',
                                 wordBreak: 'break-word',

@@ -12,31 +12,31 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import PersonIcon from '@mui/icons-material/Person';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
+import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
 import StyledLoading from './StyledLoading';
 import { useCurrency } from '../context/CurrencyContext';
 import VehicleVisual from './VehicleVisual';
 import './css/Dashboard.css';
 import { API_BASE_URL } from '../config/api';
-// Local API URL fallback: 'http://localhost:5000/api'
 
 const getStatusBadge = (status) => {
     switch (status) {
         case 'received':
-            return { label: 'RECEIVED QUEUE', class: 'badge-info', step: 1 };
+            return { label: 'Received', class: 'badge-info', step: 1 };
         case 'scheduled':
-            return { label: 'SCHEDULED', class: 'badge-success', step: 1 };
+            return { label: 'Scheduled', class: 'badge-success', step: 1 };
         case 'diagnosed':
-            return { label: 'DIAGNOSED', class: 'badge-neutral', step: 2 };
+            return { label: 'Diagnosed', class: 'badge-neutral', step: 2 };
         case 'in_progress':
-            return { label: 'IN PROGRESS', class: 'badge-warning', step: 3 };
+            return { label: 'In progress', class: 'badge-warning', step: 3 };
         case 'ready':
-            return { label: 'READY FOR PICKUP', class: 'badge-cyan', step: 4 };
+            return { label: 'Ready for pickup', class: 'badge-cyan', step: 4 };
         case 'completed':
-            return { label: 'COMPLETED / PICKED UP', class: 'badge-success', step: 5 };
+            return { label: 'Completed', class: 'badge-success', step: 5 };
         case 'cancelled':
-            return { label: 'CANCELLED', class: 'badge-error', step: 0 };
+            return { label: 'Cancelled', class: 'badge-error', step: 0 };
         default:
-            return { label: (status || 'UNKNOWN').toUpperCase(), class: 'badge-neutral', step: 1 };
+            return { label: status || 'Unknown', class: 'badge-neutral', step: 1 };
     }
 };
 
@@ -49,13 +49,11 @@ export default function Dashboard() {
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
 
-    // Real-time ticking clock
     useEffect(() => {
         const timer = setInterval(() => setCurrentTime(new Date()), 1000);
         return () => clearInterval(timer);
     }, []);
 
-    // '/' Keyboard shortcut to focus search
     useEffect(() => {
         const handleKeyDown = (e) => {
             if (e.key === '/' && document.activeElement !== searchInputRef.current && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
@@ -67,18 +65,16 @@ export default function Dashboard() {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, []);
 
-    // Workshop shift detector based on current hour
     const getWorkshopShift = (date) => {
         const hour = date.getHours();
-        if (hour >= 8 && hour < 13) return { name: 'Morning Diagnostics', tone: 'shift-morning' };
-        if (hour >= 13 && hour < 18) return { name: 'Peak Afternoon Repairs', tone: 'shift-peak' };
-        if (hour >= 18 && hour < 22) return { name: 'Evening Quality Handover', tone: 'shift-evening' };
-        return { name: 'Night Standby Bay', tone: 'shift-night' };
+        if (hour >= 8 && hour < 13) return { name: 'Morning shift', tone: 'shift-morning' };
+        if (hour >= 13 && hour < 18) return { name: 'Afternoon shift', tone: 'shift-peak' };
+        if (hour >= 18 && hour < 22) return { name: 'Evening handover', tone: 'shift-evening' };
+        return { name: 'Night standby', tone: 'shift-night' };
     };
 
     const currentShift = useMemo(() => getWorkshopShift(currentTime), [currentTime]);
 
-    // Live data states
     const [workOrders, setWorkOrders] = useState([]);
     const [todayTasks, setTodayTasks] = useState([]);
     const [lowStockParts, setLowStockParts] = useState([]);
@@ -124,12 +120,10 @@ export default function Dashboard() {
             if (schedRes.ok) {
                 const schedJson = await schedRes.json();
                 if (schedJson.success && Array.isArray(schedJson.data)) {
-                    // Strictly filter tasks scheduled for today only
                     const todaySched = schedJson.data.filter((t) => {
                         const taskDate = (t.scheduled_date || '').split('T')[0];
                         return taskDate === todayStr;
                     });
-                    // Sort today's tasks chronologically by start time
                     todaySched.sort((a, b) => (a.start_time || '00:00').localeCompare(b.start_time || '00:00'));
                     setTodayTasks(todaySched);
                 }
@@ -146,7 +140,6 @@ export default function Dashboard() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // Filter only active in-workshop work orders (excluding completed/cancelled)
     const activeWorkOrders = useMemo(() => {
         return workOrders.filter(
             (wo) => wo.status !== 'completed' && wo.status !== 'cancelled'
@@ -170,7 +163,6 @@ export default function Dashboard() {
         });
     }, [activeWorkOrders, searchTerm, statusFilter]);
 
-    // KPI Metrics calculation
     const inProgressCount = useMemo(() => workOrders.filter((w) => w.status === 'in_progress').length, [workOrders]);
     const receivedCount = useMemo(() => workOrders.filter((w) => w.status === 'received').length, [workOrders]);
     const diagnosedCount = useMemo(() => workOrders.filter((w) => w.status === 'diagnosed').length, [workOrders]);
@@ -183,21 +175,19 @@ export default function Dashboard() {
 
     return (
         <div className="dashboard-layout">
-            {/* Sidebar Component */}
             <Sidebar
                 isOpen={isSidebarOpen}
                 onClose={() => setIsSidebarOpen(false)}
             />
 
-            {/* Main View Area */}
             <div className="dashboard-wrapper">
-                {/* Top Header Bar */}
                 <header className="top-header">
                     <div className="header-left">
                         <button
+                            type="button"
                             className="mobile-menu-btn"
                             onClick={() => setIsSidebarOpen(true)}
-                            aria-label="Open Navigation Menu"
+                            aria-label="Open navigation menu"
                         >
                             <span className="material-symbols-outlined">menu</span>
                         </button>
@@ -207,7 +197,8 @@ export default function Dashboard() {
                             <input
                                 ref={searchInputRef}
                                 type="text"
-                                placeholder="Search VIN, Owner, Plate, or Order... (Press / to focus)"
+                                aria-label="Search work orders by VIN, owner, plate, or order ID"
+                                placeholder="Search VIN, owner, plate, or order ID..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                             />
@@ -215,7 +206,7 @@ export default function Dashboard() {
                                 <button
                                     className="search-clear-btn"
                                     onClick={() => setSearchTerm('')}
-                                    title="Clear search"
+                                    aria-label="Clear search"
                                     type="button"
                                 >
                                     <CloseIcon style={{ fontSize: '15px' }} />
@@ -227,151 +218,158 @@ export default function Dashboard() {
                     </div>
 
                     <div className="header-right">
-                        <button className="icon-btn" onClick={fetchDashboardData} title="Refresh Live Feeds">
+                        <button
+                            type="button"
+                            className="icon-btn"
+                            onClick={fetchDashboardData}
+                            aria-label="Refresh workshop data"
+                            title="Refresh workshop data"
+                        >
                             <RefreshIcon fontSize="small" />
                         </button>
 
                         <Link to="/intake" className="primary-action-btn" style={{ textDecoration: 'none' }}>
                             <AddIcon fontSize="small" />
-                            <span className="btn-text">New Intake Order</span>
+                            <span className="btn-text">New intake</span>
                         </Link>
                     </div>
                 </header>
 
-                {/* Dashboard Content */}
                 <main className="dashboard-main">
-                    {/* Title Area */}
                     <section className="dashboard-title-bar">
                         <div>
-                            <h2 className="page-title">Workshop Control Terminal</h2>
-                            <p className="page-subtitle">Real-time status of active repairs, vehicle queue, and shop floor activity.</p>
+                            <h1 className="page-title">Workshop overview</h1>
+                            <p className="page-subtitle">Active service bays, vehicle queue, and shop stock at a glance.</p>
                         </div>
                         <div className="dashboard-telemetry-cluster">
                             <div className="telemetry-clock-pill font-mono">
-                                <AccessTimeIcon style={{ fontSize: '15px', color: 'var(--accent-yellow)' }} />
+                                <AccessTimeIcon style={{ fontSize: '15px', color: 'var(--accent-signal)' }} />
                                 <span>{currentTime.toLocaleTimeString('en-US', { hour12: false })}</span>
                             </div>
                             <div className={`shift-status-pill ${currentShift.tone}`}>
                                 <PrecisionManufacturingIcon style={{ fontSize: '15px' }} />
                                 <span>{currentShift.name}</span>
                             </div>
-                            <div className="status-pill">
-                                <span className="pulse-dot"></span>
-                                <span>Network Online</span>
-                            </div>
                         </div>
                     </section>
 
-                    {/* Top Micro-KPI Stats Row */}
                     <div className="dashboard-kpi-grid">
-                        <div
+                        <button
+                            type="button"
                             className={`kpi-card ${statusFilter === 'in_progress' ? 'kpi-active' : ''}`}
                             onClick={() => setStatusFilter(statusFilter === 'in_progress' ? 'all' : 'in_progress')}
-                            title="Filter orders in active repair"
                         >
                             <div className="kpi-header-row">
-                                <span className="kpi-label">In Active Repair</span>
-                                <span className="kpi-badge-indicator badge-in-progress">LIVE</span>
+                                <span className="kpi-label">In active repair</span>
+                                <span className="kpi-badge-indicator badge-in-progress">Active</span>
                             </div>
                             <span className="kpi-val text-warning">{inProgressCount}</span>
-                        </div>
-                        <div
+                        </button>
+
+                        <button
+                            type="button"
                             className={`kpi-card ${statusFilter === 'received' ? 'kpi-active' : ''}`}
                             onClick={() => setStatusFilter(statusFilter === 'received' ? 'all' : 'received')}
-                            title="Filter orders awaiting diagnosis"
                         >
                             <div className="kpi-header-row">
-                                <span className="kpi-label">Received Queue</span>
-                                <span className="kpi-badge-indicator badge-received">QUEUE</span>
+                                <span className="kpi-label">Received queue</span>
+                                <span className="kpi-badge-indicator badge-received">Intake</span>
                             </div>
-                            <span className="kpi-val" style={{ color: '#38bdf8' }}>{receivedCount}</span>
-                        </div>
-                        <div
+                            <span className="kpi-val text-info">{receivedCount}</span>
+                        </button>
+
+                        <button
+                            type="button"
                             className={`kpi-card ${statusFilter === 'ready' ? 'kpi-active' : ''}`}
                             onClick={() => setStatusFilter(statusFilter === 'ready' ? 'all' : 'ready')}
-                            title="Filter orders ready for pickup"
                         >
                             <div className="kpi-header-row">
-                                <span className="kpi-label">Ready for Pickup</span>
-                                <span className="kpi-badge-indicator badge-ready">READY</span>
+                                <span className="kpi-label">Ready for pickup</span>
+                                <span className="kpi-badge-indicator badge-ready">Ready</span>
                             </div>
-                            <span className="kpi-val" style={{ color: '#2dd4bf' }}>{readyCount}</span>
-                        </div>
-                        <div
+                            <span className="kpi-val text-cyan">{readyCount}</span>
+                        </button>
+
+                        <button
+                            type="button"
                             className={`kpi-card ${statusFilter === 'completed' ? 'kpi-active' : ''}`}
                             onClick={() => setStatusFilter(statusFilter === 'completed' ? 'all' : 'completed')}
-                            title="Filter completed orders"
                         >
                             <div className="kpi-header-row">
-                                <span className="kpi-label">Picked Up / Done</span>
-                                <span className="kpi-badge-indicator badge-completed">DONE</span>
+                                <span className="kpi-label">Completed</span>
+                                <span className="kpi-badge-indicator badge-completed">Done</span>
                             </div>
                             <span className="kpi-val text-success">{completedCount}</span>
-                        </div>
-                        <div className="kpi-card" onClick={() => navigate('/inventory')} title="Manage low stock inventory">
+                        </button>
+
+                        <button type="button" className="kpi-card" onClick={() => navigate('/inventory')}>
                             <div className="kpi-header-row">
-                                <span className="kpi-label">Low Stock Alerts</span>
+                                <span className="kpi-label">Low stock</span>
                                 <span className={`kpi-badge-indicator ${lowStockParts.length > 0 ? 'badge-alert' : 'badge-ok'}`}>
-                                    {lowStockParts.length > 0 ? 'ALERT' : 'OPTIMAL'}
+                                    {lowStockParts.length > 0 ? 'Alert' : 'Optimal'}
                                 </span>
                             </div>
                             <span className={`kpi-val ${lowStockParts.length > 0 ? 'text-error' : 'text-success'}`}>
                                 {lowStockParts.length}
                             </span>
-                        </div>
-                        <div className="kpi-card" title="Total workshop pipeline revenue">
+                        </button>
+
+                        <button type="button" className="kpi-card" onClick={() => navigate('/invoices')}>
                             <div className="kpi-header-row">
-                                <span className="kpi-label">Est. Revenue</span>
-                                <span className="kpi-badge-indicator badge-gold">PIPELINE</span>
+                                <span className="kpi-label">Est. pipeline</span>
+                                <span className="kpi-badge-indicator badge-gold">Total</span>
                             </div>
                             <span className="kpi-val font-mono text-yellow">
                                 {formatCurrency(totalRevenue)}
                             </span>
-                        </div>
+                        </button>
                     </div>
 
-                    {/* Bento Grid Layout */}
                     <div className="bento-grid">
-                        {/* Complete Work Orders Panel (Full Width col-span-12) */}
                         <article className="bento-card col-span-12">
                             <div className="card-header">
                                 <div className="card-title-group">
-                                    <div className="card-icon yellow-glow">
+                                    <div className="card-icon yellow-glow" aria-hidden="true">
                                         <ConstructionIcon fontSize="small" />
                                     </div>
                                     <div>
-                                        <h3 className="card-heading-title">Live Work Orders Hub</h3>
-                                        <p className="card-heading-sub">Active repairs & live vehicle queue currently inside workshop bays</p>
+                                        <h2 className="card-heading-title">Active work orders</h2>
+                                        <p className="card-heading-sub">Vehicles currently checked into workshop bays</p>
                                     </div>
                                 </div>
 
                                 <div className="card-header-actions">
                                     <div className="wo-filter-pills">
                                         <button
+                                            type="button"
                                             className={`filter-pill-btn ${statusFilter === 'all' ? 'active' : ''}`}
                                             onClick={() => setStatusFilter('all')}
                                         >
-                                            All In-Shop ({activeWorkOrders.length})
+                                            All ({activeWorkOrders.length})
                                         </button>
                                         <button
+                                            type="button"
                                             className={`filter-pill-btn ${statusFilter === 'in_progress' ? 'active' : ''}`}
                                             onClick={() => setStatusFilter('in_progress')}
                                         >
-                                            In Progress ({inProgressCount})
+                                            In progress ({inProgressCount})
                                         </button>
                                         <button
+                                            type="button"
                                             className={`filter-pill-btn ${statusFilter === 'received' ? 'active' : ''}`}
                                             onClick={() => setStatusFilter('received')}
                                         >
                                             Received ({receivedCount})
                                         </button>
                                         <button
+                                            type="button"
                                             className={`filter-pill-btn ${statusFilter === 'diagnosed' ? 'active' : ''}`}
                                             onClick={() => setStatusFilter('diagnosed')}
                                         >
                                             Diagnosed ({diagnosedCount})
                                         </button>
                                         <button
+                                            type="button"
                                             className={`filter-pill-btn ${statusFilter === 'ready' ? 'active' : ''}`}
                                             onClick={() => setStatusFilter('ready')}
                                         >
@@ -380,29 +378,33 @@ export default function Dashboard() {
                                     </div>
 
                                     <button
+                                        type="button"
                                         className="view-all-orders-link"
                                         onClick={() => navigate('/work-orders')}
                                     >
-                                        <span>View Full Table</span>
+                                        <span>All work orders</span>
                                         <ArrowForwardIcon fontSize="small" />
                                     </button>
                                 </div>
                             </div>
 
-                            {/* Work Orders List */}
                             <div className="dashboard-orders-list">
                                 {isLoading ? (
                                     <StyledLoading
                                         variant="card"
                                         size="sm"
                                         message="Loading active work orders..."
-                                        subtitle="Fetching active vehicle repair status"
+                                        subtitle="Fetching current workshop queue"
                                         icon="construction"
-                                        badge="Live Queue"
+                                        badge="Workshop Queue"
                                     />
                                 ) : filteredOrders.length === 0 ? (
                                     <div className="empty-dashboard-state">
-                                        No active vehicles currently in the workshop queue. Click <Link to="/intake" style={{ color: 'var(--accent-yellow)', fontWeight: 700 }}>"New Intake Order"</Link> to intake a vehicle.
+                                        No active vehicles match this view.{' '}
+                                        <Link to="/intake" style={{ color: 'var(--accent-signal)', fontWeight: 600 }}>
+                                            Check in a vehicle
+                                        </Link>{' '}
+                                        to open a new work order.
                                     </div>
                                 ) : (
                                     filteredOrders.map((wo) => {
@@ -436,16 +438,21 @@ export default function Dashboard() {
                                                         <div className="order-vehicle-title">
                                                             {wo.year} {wo.make} {wo.model}
                                                         </div>
-                                                        <div className="order-vehicle-meta font-mono">
-                                                            <span>👤 {wo.owner_name}</span>
-                                                            <span>•</span>
-                                                            <span>🚗 {wo.license_plate || wo.vin}</span>
+                                                        <div className="order-vehicle-meta">
+                                                            <span className="meta-inline-item">
+                                                                <PersonIcon style={{ fontSize: '13px' }} />
+                                                                <span>{wo.owner_name}</span>
+                                                            </span>
+                                                            <span className="meta-inline-item font-mono">
+                                                                <DirectionsCarIcon style={{ fontSize: '13px' }} />
+                                                                <span>{wo.license_plate || wo.vin}</span>
+                                                            </span>
                                                         </div>
                                                     </div>
                                                 </div>
 
                                                 <div className="order-middle-info">
-                                                    <div className="stepper-visual">
+                                                    <div className="stepper-visual" aria-hidden="true">
                                                         <span className={`step-dot ${badge.step >= 1 ? 'fill' : ''}`}></span>
                                                         <span className={`step-dot ${badge.step >= 2 ? 'fill' : ''}`}></span>
                                                         <span className={`step-dot ${badge.step >= 3 ? 'fill' : ''}`}></span>
@@ -463,7 +470,7 @@ export default function Dashboard() {
                                                         <span>{wo.assigned_staff_name || 'Unassigned'}</span>
                                                     </div>
                                                     {wo.bay_assigned && (
-                                                        <span className="bay-pill font-mono">📍 {wo.bay_assigned}</span>
+                                                        <span className="bay-pill font-mono">{wo.bay_assigned}</span>
                                                     )}
                                                     <span className="cost-val font-mono">
                                                         {formatCurrency(wo.total_cost || wo.estimated_cost || 0)}
@@ -472,6 +479,7 @@ export default function Dashboard() {
                                                     <button
                                                         type="button"
                                                         className="arrow-nav-btn"
+                                                        aria-label={`Open ${wo.work_order_id}`}
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             navigate(`/work-orders/${wo.work_order_id}`);
@@ -487,32 +495,32 @@ export default function Dashboard() {
                             </div>
                         </article>
 
-                        {/* Today's Schedule Widget */}
                         <article className="bento-card col-span-6">
                             <div className="card-header">
                                 <div className="card-title-group">
-                                    <div className="card-icon">
+                                    <div className="card-icon" aria-hidden="true">
                                         <CalendarMonthIcon fontSize="small" />
                                     </div>
                                     <div>
-                                        <h3 className="card-heading-title">Today's Scheduled Tasks</h3>
+                                        <h2 className="card-heading-title">Today&apos;s bay schedule</h2>
                                         <p className="card-heading-sub">
-                                            {todayTasks.length} {todayTasks.length === 1 ? 'task' : 'tasks'} scheduled for today ({new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})
+                                            {todayTasks.length} {todayTasks.length === 1 ? 'task' : 'tasks'} scheduled for {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                         </p>
                                     </div>
                                 </div>
                                 <button
-                                    className="header-link-btn font-mono"
+                                    type="button"
+                                    className="header-link-btn"
                                     onClick={() => navigate('/scheduling')}
                                 >
-                                    Open Schedule →
+                                    Open schedule
                                 </button>
                             </div>
 
                             <div className="timeline-list">
                                 {todayTasks.length === 0 ? (
                                     <div className="empty-widget-state">
-                                        No tasks scheduled for today. Click to schedule jobs.
+                                        No bay tasks scheduled for today.
                                     </div>
                                 ) : (
                                     todayTasks.map((t, idx) => (
@@ -522,20 +530,20 @@ export default function Dashboard() {
                                             onClick={() => navigate('/scheduling')}
                                             style={{ cursor: 'pointer' }}
                                         >
-                                            <span className="timeline-node"></span>
+                                            <span className="timeline-node" aria-hidden="true"></span>
                                             <div className="timeline-content-stack">
                                                 <div className="timeline-time-row">
                                                     <span className="timeline-time font-mono">
                                                         {t.start_time || '09:00'} - {t.end_time || '11:00'}
                                                     </span>
                                                     {t.bay_assigned && (
-                                                        <span className="bay-tag font-mono">📍 {t.bay_assigned}</span>
+                                                        <span className="bay-tag font-mono">{t.bay_assigned}</span>
                                                     )}
                                                 </div>
-                                                <h5 className="timeline-title-text">{t.task_title}</h5>
-                                                <p className="timeline-sub-text font-mono">
-                                                    {t.assigned_staff_name ? `Tech: ${t.assigned_staff_name}` : 'Unassigned'}
-                                                    {t.make ? ` • ${t.year} ${t.make} ${t.model}` : ''}
+                                                <h3 className="timeline-title-text">{t.task_title}</h3>
+                                                <p className="timeline-sub-text">
+                                                    {t.assigned_staff_name ? `Technician: ${t.assigned_staff_name}` : 'Unassigned'}
+                                                    {t.make ? ` — ${t.year} ${t.make} ${t.model}` : ''}
                                                 </p>
                                             </div>
                                         </div>
@@ -544,27 +552,26 @@ export default function Dashboard() {
                             </div>
                         </article>
 
-                        {/* Low Stock Alerts Widget */}
                         <article className="bento-card col-span-6 alert-card">
                             <div className="card-header">
                                 <div className="card-title-group">
-                                    <div className="card-icon error-glow">
+                                    <div className="card-icon error-glow" aria-hidden="true">
                                         <WarningAmberIcon fontSize="small" />
                                     </div>
                                     <div>
-                                        <h3 className="card-heading-title text-error">Low Stock Inventory Alerts</h3>
+                                        <h2 className="card-heading-title">Low stock alerts</h2>
                                         <p className="card-heading-sub">Parts at or below reorder threshold</p>
                                     </div>
                                 </div>
-                                <span className="badge badge-error font-mono">
-                                    {lowStockParts.length} Items
+                                <span className={`badge font-mono ${lowStockParts.length > 0 ? 'badge-error' : 'badge-success'}`}>
+                                    {lowStockParts.length} {lowStockParts.length === 1 ? 'item' : 'items'}
                                 </span>
                             </div>
 
                             <div className="stock-list">
                                 {lowStockParts.length === 0 ? (
                                     <div className="empty-widget-state" style={{ color: 'var(--status-success)' }}>
-                                        ✓ All spare parts stock levels are optimal.
+                                        All spare parts stock levels are above reorder thresholds.
                                     </div>
                                 ) : (
                                     lowStockParts.slice(0, 5).map((part) => {
@@ -580,7 +587,7 @@ export default function Dashboard() {
                                                 style={{ cursor: 'pointer' }}
                                             >
                                                 <div>
-                                                    <span className="sku-tag font-mono">SKU: {part.sku}</span>
+                                                    <span className="sku-tag font-mono">SKU {part.sku}</span>
                                                     <p className="stock-name">{partName}</p>
                                                 </div>
                                                 <div className="stock-count text-error font-mono">
@@ -593,8 +600,8 @@ export default function Dashboard() {
                                 )}
                             </div>
 
-                            <button className="card-footer-btn outline-error" onClick={() => navigate('/inventory')}>
-                                Open Inventory & Restock
+                            <button type="button" className="card-footer-btn" onClick={() => navigate('/inventory')}>
+                                Manage inventory & restock
                             </button>
                         </article>
                     </div>

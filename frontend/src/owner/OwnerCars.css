@@ -4,9 +4,9 @@
     display: flex;
     min-height: 100vh;
     min-height: 100dvh;
-    background-color: var(--bg-olive-dark, #161e18);
-    color: var(--text-main, #f1f5f9);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-olive-dark, var(--surface-canvas));
+    color: var(--text-main, var(--ink-primary));
+    font-family: var(--font-sans);
 }
 
 .owner-cars-wrapper {
@@ -22,7 +22,7 @@
     display: none;
     background: transparent;
     border: none;
-    color: var(--text-main, #f1f5f9);
+    color: var(--text-main, var(--ink-primary));
     cursor: pointer;
     padding: 6px;
     border-radius: 6px;
@@ -32,7 +32,8 @@
 
 /* Header */
 .owner-cars-header {
-    height: 64px;
+    min-height: 64px;
+    gap: 16px;
     background-color: var(--bg-olive-card);
     border-bottom: 1px solid var(--border-glass);
     display: flex;
@@ -42,7 +43,6 @@
     position: sticky;
     top: 0;
     z-index: 10;
-    backdrop-filter: blur(12px);
 }
 
 .owner-cars-header .header-left {
@@ -63,19 +63,24 @@
 
 .header-search-wrap {
     position: relative;
-    width: 360px;
-    max-width: 100%;
+    flex: 1;
+    max-width: 440px;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
 }
 
 .header-search-wrap input {
     width: 100%;
-    height: 38px;
-    background-color: rgba(22, 30, 24, 0.8);
-    border: 1px solid var(--border-glass);
-    border-radius: 8px;
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
     padding: 0 36px 0 36px;
     color: var(--text-main);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     transition: all 0.2s ease;
 }
@@ -83,7 +88,8 @@
 .header-search-wrap input:focus {
     outline: none;
     border-color: var(--accent-yellow);
-    box-shadow: 0 0 12px rgba(255, 216, 95, 0.2);
+    background-color: var(--surface-sheet);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent-signal) 14%, transparent);
 }
 
 .header-search-wrap .search-icon {
@@ -123,16 +129,25 @@
     gap: 12px;
 }
 
+.owner-cars-header .icon-btn {
+    min-height: 40px;
+    min-width: 40px;
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    color: var(--ink-secondary);
+}
+
 .header-action-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background-color: rgba(255, 216, 95, 0.12);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    background-color: var(--accent-signal-soft);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
     padding: 8px 14px;
     border-radius: 6px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -142,7 +157,7 @@
 
 .header-action-btn:hover {
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
 }
 
 /* Main Container */
@@ -179,7 +194,7 @@
 .toast-error {
     background-color: rgba(239, 68, 68, 0.15);
     border: 1px solid #ef4444;
-    color: #fca5a5;
+    color: var(--status-error);
 }
 
 /* Page Intro & Filter Controls */
@@ -214,12 +229,12 @@
 }
 
 .owner-select-dropdown {
-    background-color: rgba(22, 30, 24, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-main);
     padding: 8px 14px;
     border-radius: 8px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     cursor: pointer;
 }
@@ -241,7 +256,7 @@
     border: 1px solid var(--border-glass);
     border-radius: 10px;
     padding: 16px 20px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 16px rgba(20, 25, 31, 0.08);
     display: flex;
     align-items: center;
     gap: 16px;
@@ -252,7 +267,7 @@
     height: 44px;
     border-radius: 8px;
     background-color: rgba(255, 216, 95, 0.1);
-    border: 1px solid rgba(255, 216, 95, 0.2);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
     display: flex;
     align-items: center;
@@ -265,7 +280,7 @@
 }
 
 .kpi-title {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-muted);
     text-transform: uppercase;
@@ -280,7 +295,7 @@
 /* Vehicles Grid */
 .vehicles-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
     gap: 20px;
 }
 
@@ -289,7 +304,7 @@
     border: 1px solid var(--border-glass);
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 24px rgba(20, 25, 31, 0.08);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -298,7 +313,7 @@
 
 .vehicle-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(255, 216, 95, 0.4);
+    border-color: var(--accent-signal-border);
 }
 
 .v-card-top-row {
@@ -325,11 +340,10 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: linear-gradient(180deg, rgba(30, 41, 33, 0.9) 0%, rgba(18, 26, 20, 0.95) 100%);
-    border: 1px solid rgba(255, 216, 95, 0.45);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
     border-radius: 6px;
     padding: 3px 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     width: fit-content;
     margin-top: 4px;
 }
@@ -339,7 +353,7 @@
 }
 
 .v-plate-lbl {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 700;
     color: var(--accent-yellow);
@@ -347,7 +361,7 @@
 }
 
 .v-plate-val {
-    color: #ffffff;
+    color: var(--ink-primary);
     font-size: 12.5px;
     font-weight: 800;
     letter-spacing: 0.05em;
@@ -360,14 +374,14 @@
 }
 
 .v-owner-bar {
-    background-color: rgba(15, 20, 16, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
     border-radius: 6px;
     padding: 7px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
 }
 
@@ -392,9 +406,9 @@
 
 .vehicles-count-badge {
     background: rgba(255, 216, 95, 0.1);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     padding: 6px 14px;
@@ -403,10 +417,10 @@
 }
 
 .btn-clear-search-pill {
-    background-color: rgba(255, 216, 95, 0.12);
-    border: 1px solid rgba(255, 216, 95, 0.35);
+    background-color: var(--accent-signal-soft);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
     padding: 6px 16px;
@@ -417,11 +431,11 @@
 
 .btn-clear-search-pill:hover {
     background-color: var(--accent-yellow);
-    color: #111813;
+    color: var(--surface-subtle);
 }
 
 .v-status-badge {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 700;
     padding: 4px 10px;
@@ -429,24 +443,26 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .v-status-in-shop {
     background-color: rgba(251, 191, 36, 0.15);
-    border: 1px solid #fbbf24;
-    color: #fde047;
+    border: 1px solid var(--status-warning);
+    color: var(--status-warning);
 }
 
 .v-status-ready {
-    background-color: rgba(45, 212, 191, 0.15);
-    border: 1px solid #2dd4bf;
-    color: #5eead4;
+    background-color: var(--status-cyan-bg);
+    border: 1px solid var(--status-cyan-border);
+    color: var(--status-cyan);
 }
 
 .v-status-completed {
-    background-color: rgba(16, 185, 129, 0.15);
-    border: 1px solid #10b981;
-    color: #86efac;
+    background-color: var(--status-success-bg);
+    border: 1px solid var(--status-success-border);
+    color: var(--status-success);
 }
 
 .v-pulse-dot {
@@ -464,14 +480,14 @@
 
 /* VIN Bar */
 .v-vin-bar {
-    background-color: rgba(15, 20, 16, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
     border-radius: 6px;
     padding: 8px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
 }
 
@@ -490,7 +506,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-    background-color: rgba(22, 30, 24, 0.4);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 10px;
@@ -504,14 +520,14 @@
 }
 
 .v-metric-lbl {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 9px;
     color: var(--text-muted);
     text-transform: uppercase;
 }
 
 .v-metric-val {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 700;
     color: var(--text-main);
@@ -520,8 +536,13 @@
 /* Card Actions */
 .v-card-actions {
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-top: auto;
+}
+
+.v-card-actions > * {
+    white-space: nowrap;
 }
 
 .btn-history-primary {
@@ -531,8 +552,8 @@
     justify-content: center;
     gap: 8px;
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
-    font-family: 'JetBrains Mono', monospace;
+    color: #FFFFFF;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     padding: 10px 14px;
@@ -544,8 +565,8 @@
 }
 
 .btn-history-primary:hover {
-    background-color: #ffe48a;
-    box-shadow: 0 0 16px rgba(255, 216, 95, 0.4);
+    background-color: var(--accent-signal-hover);
+    box-shadow: 0 0 16px var(--accent-signal-border);
 }
 
 .btn-order-secondary {
@@ -553,10 +574,10 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background-color: rgba(22, 30, 24, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-main);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     padding: 10px 12px;
     border-radius: 6px;
@@ -628,22 +649,23 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    height: 38px;
+    min-height: 40px;
+    height: 40px;
     padding: 0 16px;
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 0.85rem;
+    font-weight: 600;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
     transition: all 0.2s ease;
 }
 
 .btn-book-appointment-header:hover {
-    filter: brightness(1.1);
-    transform: translateY(-1px);
+    background: #115E59;
 }
 
 .btn-book-card-secondary {
@@ -652,7 +674,7 @@
     gap: 6px;
     background: rgba(16, 185, 129, 0.12);
     border: 1px solid rgba(16, 185, 129, 0.35);
-    color: #34d399;
+    color: var(--status-success);
     font-size: 11px;
     font-weight: 600;
     padding: 10px 12px;
@@ -664,7 +686,7 @@
 .btn-book-card-secondary:hover {
     background: rgba(16, 185, 129, 0.25);
     border-color: #10b981;
-    color: #ffffff;
+    color: var(--status-success);
 }
 
 /* Booking Modal Styles */
@@ -674,9 +696,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(10, 14, 11, 0.85);
-    backdrop-filter: blur(8px);
-    display: flex;
+    background: rgba(19, 23, 28, 0.52);
+display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1000;
@@ -684,14 +705,14 @@
 }
 
 .customer-modal-box {
-    background: #1a231c;
+    background: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 14px;
     width: 100%;
     max-width: 600px;
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 20px 40px rgba(19, 23, 28, 0.52);
     color: var(--text-main);
 }
 
@@ -755,7 +776,7 @@
 .customer-form-group input,
 .customer-form-group select,
 .customer-form-group textarea {
-    background: rgba(22, 30, 24, 0.85);
+    background: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 10px 12px;
@@ -766,8 +787,8 @@
 }
 
 .customer-form-group select option {
-    background-color: #161e18;
-    color: #f1f5f9;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
 }
 
 .customer-form-group input:focus,
@@ -796,7 +817,7 @@
     border-radius: 6px;
     text-align: center;
     font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     cursor: pointer;
     transition: all 0.15s ease;
     border: 1px solid transparent;
@@ -805,7 +826,7 @@
 .customer-slot-btn.available {
     background: rgba(16, 185, 129, 0.12);
     border-color: rgba(16, 185, 129, 0.4);
-    color: #34d399;
+    color: var(--status-success);
 }
 
 .customer-slot-btn.available:hover {
@@ -821,7 +842,7 @@
 }
 
 .customer-slot-btn.booked {
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--surface-subtle);
     border-color: transparent;
     color: var(--text-muted);
     cursor: not-allowed;
@@ -841,11 +862,11 @@
 /* ==================================================== */
 .customer-bookings-section {
     margin-bottom: 28px;
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(22, 30, 24, 0.7) 100%);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, var(--surface-sheet) 100%);
     border: 1px solid rgba(16, 185, 129, 0.25);
     border-radius: 14px;
     padding: 20px 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 20px rgba(20, 25, 31, 0.08);
 }
 
 .bookings-section-header {
@@ -870,7 +891,7 @@
     padding: 2px 8px;
     border-radius: 12px;
     background: rgba(16, 185, 129, 0.2);
-    color: #34d399;
+    color: var(--status-success);
     border: 1px solid rgba(16, 185, 129, 0.4);
     font-weight: 700;
 }
@@ -883,7 +904,7 @@
 
 .bookings-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     gap: 14px;
 }
 
@@ -900,7 +921,7 @@
 
 .booking-ticket-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 18px rgba(20, 25, 31, 0.08);
     border-color: rgba(16, 185, 129, 0.5);
 }
 
@@ -921,18 +942,18 @@
 .ticket-date {
     font-size: 12px;
     font-weight: 700;
-    color: #34d399;
+    color: var(--status-success);
 }
 
 .ticket-time {
     font-size: 12px;
-    color: #e2e8f0;
+    color: var(--ink-primary);
 }
 
 .today-badge {
     font-size: 10px;
     background: rgba(245, 158, 11, 0.2);
-    color: #fbbf24;
+    color: var(--status-warning);
     border: 1px solid rgba(245, 158, 11, 0.4);
     padding: 1px 6px;
     border-radius: 4px;
@@ -945,7 +966,7 @@
     letter-spacing: 0.05em;
     padding: 3px 8px;
     border-radius: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 .apt-status-badge.status-confirmed {
@@ -965,7 +986,7 @@
     justify-content: center;
     align-items: center;
     padding: 14px 10px;
-    background: radial-gradient(circle at center, rgba(34, 197, 94, 0.08) 0%, rgba(20, 28, 22, 0.5) 80%);
+    background: radial-gradient(circle at center, rgba(34, 197, 94, 0.08) 0%, var(--surface-sheet) 80%);
     border: 1px solid var(--border-glass);
     border-radius: 10px;
     margin: 6px 0;
@@ -981,7 +1002,7 @@
     align-items: center;
     gap: 12px;
     padding-bottom: 8px;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    border-bottom: 1px dashed var(--surface-subtle);
 }
 
 .ticket-car-details {
@@ -1012,10 +1033,10 @@
 .ticket-plate {
     font-size: 11px;
     color: var(--accent-yellow);
-    background: rgba(255, 216, 95, 0.08);
+    background: var(--accent-signal-soft);
     padding: 2px 6px;
     border-radius: 4px;
-    border: 1px solid rgba(255, 216, 95, 0.2);
+    border: 1px solid var(--accent-signal-border);
 }
 
 .ticket-meta-row {
@@ -1042,7 +1063,7 @@
     font-size: 11px;
     color: var(--text-muted);
     font-style: italic;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     padding: 6px 10px;
     border-radius: 6px;
     border-left: 2px solid rgba(16, 185, 129, 0.5);
@@ -1058,21 +1079,21 @@
 
 .ticket-wo-link {
     font-size: 11px;
-    color: #38bdf8;
+    color: var(--status-info);
     text-decoration: none;
     font-weight: 600;
     transition: color 0.15s ease;
 }
 
 .ticket-wo-link:hover {
-    color: #7dd3fc;
+    color: var(--status-info);
     text-decoration: underline;
 }
 
 .btn-cancel-booking {
     background: none;
     border: 1px solid rgba(239, 68, 68, 0.35);
-    color: #f87171;
+    color: var(--status-error);
     font-size: 11px;
     font-weight: 600;
     padding: 4px 10px;
@@ -1084,7 +1105,7 @@
 .btn-cancel-booking:hover {
     background: rgba(239, 68, 68, 0.15);
     border-color: #ef4444;
-    color: #fca5a5;
+    color: var(--status-error);
 }
 
 /* ==================================================== */
@@ -1107,7 +1128,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #34d399;
+    color: var(--status-success);
     font-weight: 600;
 }
 
@@ -1121,14 +1142,14 @@
 
 .schedule-bay-pill {
     font-size: 10px;
-    color: #cbd5e1;
-    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink-secondary);
+    background: var(--surface-subtle);
     padding: 2px 6px;
     border-radius: 4px;
 }
 
 .btn-book-card-secondary.is-already-booked {
-    background: rgba(255, 255, 255, 0.04) !important;
+    background: var(--surface-subtle) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
     color: var(--text-muted) !important;
     cursor: not-allowed !important;
@@ -1150,7 +1171,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #fbbf24;
+    color: var(--status-warning);
     font-size: 13px;
     margin-bottom: 4px;
 }
@@ -1182,28 +1203,28 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 16px 36px rgba(19, 23, 28, 0.52);
     animation: toastSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     max-width: 440px;
     pointer-events: auto;
 }
 
 .cars-toast.toast-success {
-    background: #064e3b;
+    background: var(--status-success-bg);
     border: 1px solid #10b981;
-    color: #6ee7b7;
+    color: var(--status-success);
 }
 
 .cars-toast.toast-error {
-    background: #7f1d1d;
+    background: var(--status-error-bg);
     border: 1px solid #ef4444;
-    color: #fca5a5;
+    color: var(--status-error);
 }
 
 .cars-toast.toast-info {
-    background: #1e293b;
+    background: var(--surface-subtle);
     border: 1px solid #3b82f6;
-    color: #93c5fd;
+    color: var(--status-info);
 }
 
 @keyframes toastSlideDown {
@@ -1229,10 +1250,8 @@
     width: 100vw;
     height: 100vh;
     height: 100dvh;
-    background: rgba(10, 15, 12, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    display: flex;
+    background: rgba(19, 23, 28, 0.52);
+display: flex;
     align-items: center;
     justify-content: center;
     z-index: 99999;
@@ -1250,16 +1269,16 @@
 }
 
 .cancel-booking-modal {
-    background: #18221b;
+    background: var(--surface-sheet);
     border: 1px solid rgba(239, 68, 68, 0.38);
     border-radius: 16px;
     width: 100%;
     max-width: 520px;
     padding: 24px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(239, 68, 68, 0.15);
+    box-shadow: 0 24px 60px rgba(19, 23, 28, 0.52), 0 0 32px rgba(239, 68, 68, 0.15);
     animation: cancelModalZoomIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
-    color: var(--text-main, #f1f5f9);
+    color: var(--text-main, var(--ink-primary));
 }
 
 @keyframes cancelModalZoomIn {
@@ -1279,7 +1298,7 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--surface-subtle);
 }
 
 .cancel-modal-title-group {
@@ -1302,7 +1321,7 @@
 
 .cancel-modal-title {
     margin: 0;
-    color: #ffffff;
+    color: var(--ink-primary);
     font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -1311,9 +1330,9 @@
 .cancel-modal-subtitle {
     display: block;
     font-size: 11px;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--ink-secondary));
     margin-top: 2px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
@@ -1325,9 +1344,9 @@
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.1));
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--ink-secondary));
     cursor: pointer;
     transition: all 0.2s ease;
     padding: 0;
@@ -1336,7 +1355,7 @@
 .cancel-modal-close-btn:hover:not(:disabled) {
     background: rgba(239, 68, 68, 0.18);
     border-color: rgba(239, 68, 68, 0.45);
-    color: #f87171;
+    color: var(--status-error);
 }
 
 .cancel-modal-close-btn:disabled {
@@ -1354,7 +1373,7 @@
     align-items: center;
     gap: 16px;
     background: rgba(14, 20, 16, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--surface-subtle);
     border-radius: 12px;
     padding: 14px 16px;
     margin: 16px 0 14px 0;
@@ -1379,7 +1398,7 @@
 .cancel-modal-car-name {
     font-weight: 700;
     font-size: 15px;
-    color: #ffffff;
+    color: var(--ink-primary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1393,9 +1412,9 @@
 }
 
 .cancel-plate-pill {
-    background: rgba(255, 216, 95, 0.12);
-    color: var(--accent-yellow, #ffd85f);
-    border: 1px solid rgba(255, 216, 95, 0.28);
+    background: var(--accent-signal-soft);
+    color: var(--accent-yellow, var(--accent-signal));
+    border: 1px solid var(--accent-signal-border);
     font-size: 11px;
     font-weight: 700;
     padding: 2px 7px;
@@ -1405,7 +1424,7 @@
 
 .cancel-bay-pill {
     background: rgba(16, 185, 129, 0.12);
-    color: #34d399;
+    color: var(--status-success);
     border: 1px solid rgba(16, 185, 129, 0.25);
     font-size: 11px;
     padding: 2px 7px;
@@ -1417,7 +1436,7 @@
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--ink-secondary));
     margin-top: 2px;
 }
 
@@ -1432,12 +1451,12 @@
 .cancel-warning-banner p {
     margin: 0;
     font-size: 12.5px;
-    color: #cbd5e1;
+    color: var(--ink-secondary);
     line-height: 1.5;
 }
 
 .cancel-warning-banner strong {
-    color: #f87171;
+    color: var(--status-error);
 }
 
 /* Modal Actions */
@@ -1447,13 +1466,13 @@
     align-items: center;
     gap: 12px;
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--surface-subtle);
 }
 
 .btn-cancel-modal-keep {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.12));
-    color: var(--text-main, #f1f5f9);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-glass, var(--border-hairline));
+    color: var(--text-main, var(--ink-primary));
     padding: 10px 18px;
     border-radius: 8px;
     font-size: 13px;
@@ -1463,15 +1482,15 @@
 }
 
 .btn-cancel-modal-keep:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
+    background: var(--border-hairline);
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
 }
 
 .btn-cancel-modal-confirm {
     background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
     border: none;
-    color: #ffffff;
+    color: #FFFFFF;
     padding: 10px 20px;
     border-radius: 8px;
     font-size: 13px;
@@ -1485,7 +1504,7 @@
 }
 
 .btn-cancel-modal-confirm:hover:not(:disabled) {
-    background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+    background: linear-gradient(135deg, var(--status-error) 0%, #ef4444 100%);
     box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
     transform: translateY(-1px);
 }
@@ -1500,7 +1519,7 @@
 .v-active-schedule-cancel-btn {
     background: none;
     border: 1px solid rgba(239, 68, 68, 0.35);
-    color: #f87171;
+    color: var(--status-error);
     font-size: 10px;
     font-weight: 600;
     padding: 2px 8px;
@@ -1512,8 +1531,57 @@
 .v-active-schedule-cancel-btn:hover {
     background: rgba(239, 68, 68, 0.18);
     border-color: #ef4444;
-    color: #fca5a5;
+    color: var(--status-error);
 }
 
 
 
+
+
+/* Unified Tablet/Mobile Sidebar Collapse */
+@media (max-width: 1024px) {
+    .owner-cars-wrapper {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .owner-cars-header {
+        height: auto;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .owner-cars-header .header-left {
+        gap: 10px;
+        min-width: 0;
+    }
+    .owner-cars-header .header-search-wrap {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+    .owner-cars-header .header-right {
+        margin-left: auto;
+    }
+    .owner-cars-main {
+        padding: 14px;
+    }
+    .intro-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .v-card-top-row {
+        flex-wrap: wrap;
+    }
+    .v-card-actions {
+        flex-wrap: wrap;
+    }
+    .v-card-actions > * {
+        flex: 1 1 calc(50% - 4px);
+        min-width: 120px;
+        justify-content: center;
+    }
+}

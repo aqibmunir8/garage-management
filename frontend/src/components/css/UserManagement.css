@@ -1,30 +1,10 @@
-/* Color Palette System */
-:root {
-    --bg-olive: #202b22;
-    --bg-olive-dark: #161e18;
-    --bg-olive-light: #2c3a2f;
-    --bg-olive-card: rgba(32, 43, 34, 0.85);
-    --accent-yellow: #ffd85f;
-    --accent-yellow-dark: #e6c14e;
-    --text-main: #f0f4f1;
-    --text-muted: #a3b1a6;
-    --border-glass: rgba(255, 216, 95, 0.15);
-    --border-glass-strong: rgba(255, 216, 95, 0.3);
-    --status-success: #10b981;
-    --status-warning: #fbbf24;
-    --status-error: #ef4444;
-    --color-admin: #ffd85f;
-    --color-staff: #10b981;
-    --color-owner: #38bdf8;
-}
-
 /* Page Outer Layout */
 .users-layout {
     min-height: 100vh;
     min-height: 100dvh;
-    background-color: var(--bg-olive-dark);
+    background-color: #FFFFFF;
     color: var(--text-main);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     display: flex;
 }
 
@@ -40,9 +20,8 @@
 .users-header {
     height: 64px;
     padding: 0 24px;
-    background-color: rgba(22, 30, 24, 0.9);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-glass);
+    background-color: var(--surface-sheet);
+border-bottom: 1px solid var(--border-glass);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -97,18 +76,18 @@
 
 .users-header .search-box input:focus {
     border-color: var(--accent-yellow);
-    background-color: rgba(32, 43, 34, 0.95);
-    box-shadow: 0 0 12px rgba(255, 216, 95, 0.25);
+    background-color: var(--surface-sheet);
+    box-shadow: 0 0 12px var(--accent-signal-soft);
 }
 
 .admin-status-badge {
     display: flex;
     align-items: center;
     gap: 6px;
-    background-color: rgba(255, 216, 95, 0.12);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    background-color: var(--accent-signal-soft);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
     padding: 4px 10px;
@@ -130,26 +109,26 @@
     border-radius: 8px;
     margin-bottom: 20px;
     font-size: 13px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     animation: slideDown 0.3s ease;
 }
 
 .toast-success {
     background-color: rgba(16, 185, 129, 0.15);
     border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #6ee7b7;
+    color: var(--status-success);
 }
 
 .toast-warning {
     background-color: rgba(251, 191, 36, 0.15);
     border: 1px solid rgba(251, 191, 36, 0.4);
-    color: #fde68a;
+    color: var(--status-warning);
 }
 
 .toast-error {
     background-color: rgba(239, 68, 68, 0.15);
     border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #fca5a5;
+    color: var(--status-error);
 }
 
 @keyframes slideDown {
@@ -187,8 +166,8 @@
     gap: 4px;
     background-color: rgba(239, 68, 68, 0.15);
     border: 1px solid rgba(239, 68, 68, 0.3);
-    color: #f87171;
-    font-family: 'JetBrains Mono', monospace;
+    color: var(--status-error);
+    font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 700;
     padding: 2px 8px;
@@ -221,11 +200,11 @@
 }
 
 .page-subtitle code {
-    background-color: rgba(44, 58, 47, 0.8);
+    background-color: var(--surface-sheet);
     padding: 2px 6px;
     border-radius: 4px;
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 .action-button-group {
@@ -238,11 +217,11 @@
     height: 42px;
     padding: 0 18px;
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
     border: none;
     border-radius: 8px;
     font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -257,18 +236,18 @@
 }
 
 .admin-create-btn {
-    box-shadow: 0 0 15px rgba(255, 216, 95, 0.25);
+    box-shadow: 0 0 15px var(--accent-signal-soft);
 }
 
 .secondary-btn {
     height: 42px;
     padding: 0 16px;
-    background-color: rgba(44, 58, 47, 0.8);
+    background-color: var(--surface-sheet);
     color: var(--text-main);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -286,7 +265,7 @@
 /* KPI Cards */
 .metrics-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 16px;
     margin-bottom: 24px;
 }
@@ -299,7 +278,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 24px rgba(20, 25, 31, 0.08);
 }
 
 .metric-icon-wrap {
@@ -312,32 +291,32 @@
 }
 
 .icon-admin {
-    background-color: rgba(255, 216, 95, 0.15);
+    background-color: var(--accent-signal-soft);
     color: var(--accent-yellow);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    border: 1px solid var(--accent-signal-border);
 }
 
 .icon-staff {
     background-color: rgba(16, 185, 129, 0.15);
-    color: #34d399;
+    color: var(--status-success);
     border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .icon-owner {
     background-color: rgba(56, 189, 248, 0.15);
-    color: #38bdf8;
+    color: var(--status-info);
     border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
 .icon-active {
     background-color: rgba(168, 85, 247, 0.15);
-    color: #c084fc;
+    color: #7E22CE;
     border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
 .metric-title {
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -346,7 +325,7 @@
 .metric-num {
     font-size: 22px;
     font-weight: 700;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     margin: 2px 0;
 }
 
@@ -356,8 +335,8 @@
 }
 
 .text-yellow { color: var(--accent-yellow); }
-.text-emerald { color: #34d399; }
-.text-blue { color: #38bdf8; }
+.text-emerald { color: var(--status-success); }
+.text-blue { color: var(--status-info); }
 
 /* Filter Toolbar */
 .toolbar-row {
@@ -378,20 +357,20 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--text-muted);
     margin-right: 4px;
 }
 
 .filter-chip {
-    background-color: rgba(32, 43, 34, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-muted);
     border-radius: 20px;
     padding: 6px 14px;
     font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -403,7 +382,7 @@
 
 .filter-chip.active {
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
     font-weight: 700;
     border-color: var(--accent-yellow);
 }
@@ -414,7 +393,7 @@
     border: 1px solid var(--border-glass);
     border-radius: 12px;
     overflow-x: auto;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-sheet);
     margin-bottom: 24px;
 }
 
@@ -425,10 +404,10 @@
 }
 
 .users-table th {
-    background-color: rgba(22, 30, 24, 0.7);
+    background-color: var(--surface-sheet);
     padding: 14px 18px;
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-muted);
     letter-spacing: 0.05em;
     border-bottom: 1px solid var(--border-glass);
@@ -437,12 +416,12 @@
 .users-table td {
     padding: 14px 18px;
     font-size: 13px;
-    border-bottom: 1px solid rgba(255, 216, 95, 0.08);
+    border-bottom: 1px solid var(--accent-signal-soft);
     vertical-align: middle;
 }
 
 .users-table tbody tr:hover {
-    background-color: rgba(44, 58, 47, 0.3);
+    background-color: var(--surface-sheet);
 }
 
 .row-suspended {
@@ -465,20 +444,20 @@
 }
 
 .avatar-admin {
-    background-color: rgba(255, 216, 95, 0.15);
+    background-color: var(--accent-signal-soft);
     color: var(--accent-yellow);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    border: 1px solid var(--accent-signal-border);
 }
 
 .avatar-staff {
     background-color: rgba(16, 185, 129, 0.15);
-    color: #34d399;
+    color: var(--status-success);
     border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .avatar-car_owner {
     background-color: rgba(56, 189, 248, 0.15);
-    color: #38bdf8;
+    color: var(--status-info);
     border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
@@ -489,7 +468,7 @@
 
 .user-id-text {
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-muted);
 }
 
@@ -499,26 +478,26 @@
     padding: 3px 10px;
     border-radius: 12px;
     font-size: 10px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
     letter-spacing: 0.05em;
 }
 
 .role-admin {
-    background-color: rgba(255, 216, 95, 0.15);
+    background-color: var(--accent-signal-soft);
     color: var(--accent-yellow);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    border: 1px solid var(--accent-signal-border);
 }
 
 .role-staff {
     background-color: rgba(16, 185, 129, 0.15);
-    color: #34d399;
+    color: var(--status-success);
     border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .role-car_owner {
     background-color: rgba(56, 189, 248, 0.15);
-    color: #38bdf8;
+    color: var(--status-info);
     border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
@@ -535,12 +514,12 @@
 
 .foreign-key-tag {
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-muted);
 }
 
 .foreign-key-tag code {
-    color: #38bdf8;
+    color: var(--status-info);
 }
 
 .admin-key-tag {
@@ -553,7 +532,7 @@
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 .status-dot {
@@ -568,7 +547,7 @@
 }
 
 .status-active {
-    color: #6ee7b7;
+    color: var(--status-success);
 }
 
 .status-inactive .status-dot {
@@ -576,12 +555,12 @@
 }
 
 .status-inactive {
-    color: #fca5a5;
+    color: var(--status-error);
 }
 
 .timestamp-text {
     font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-muted);
 }
 
@@ -593,7 +572,7 @@
 }
 
 .action-icon-btn {
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-muted);
     border-radius: 6px;
@@ -630,12 +609,12 @@
     text-align: center;
     padding: 32px !important;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 /* Schema Info Box */
 .schema-info-card {
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px dashed var(--border-glass);
     border-radius: 8px;
     padding: 14px 18px;
@@ -646,7 +625,7 @@
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
     color: var(--accent-yellow);
     margin-bottom: 4px;
@@ -660,20 +639,19 @@
 }
 
 .schema-info-text code {
-    background-color: rgba(44, 58, 47, 0.8);
+    background-color: var(--surface-sheet);
     padding: 2px 6px;
     border-radius: 4px;
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 /* Modal Overlay & Card */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(8px);
-    display: flex;
+    background-color: rgba(19, 23, 28, 0.52);
+display: flex;
     align-items: center;
     justify-content: center;
     z-index: 100;
@@ -682,13 +660,13 @@
 }
 
 .modal-content {
-    background-color: #1a231c;
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass-strong);
     border-radius: 16px;
     width: 100%;
     max-width: 620px;
     padding: 30px;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 20px 48px rgba(19, 23, 28, 0.52);
     box-sizing: border-box;
     animation: scaleIn 0.2s ease;
     max-height: 90vh;
@@ -727,8 +705,8 @@
     width: 42px;
     height: 42px;
     border-radius: 10px;
-    background-color: rgba(255, 216, 95, 0.15);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    background-color: var(--accent-signal-soft);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
     display: flex;
     align-items: center;
@@ -749,7 +727,7 @@
 
 .modal-subtitle code {
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 .modal-close-btn {
@@ -778,7 +756,7 @@
 
 .form-label {
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -799,7 +777,7 @@
 }
 
 .role-tab {
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 10px 8px;
@@ -819,7 +797,7 @@
 }
 
 .tab-title {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
 }
@@ -830,7 +808,7 @@
 }
 
 .role-tab.active-admin {
-    background-color: rgba(255, 216, 95, 0.15);
+    background-color: var(--accent-signal-soft);
     border-color: var(--accent-yellow);
     color: var(--accent-yellow);
 }
@@ -838,18 +816,18 @@
 .role-tab.active-staff {
     background-color: rgba(16, 185, 129, 0.15);
     border-color: #10b981;
-    color: #34d399;
+    color: var(--status-success);
 }
 
 .role-tab.active-owner {
     background-color: rgba(56, 189, 248, 0.15);
-    border-color: #38bdf8;
-    color: #38bdf8;
+    border-color: var(--status-info);
+    color: var(--status-info);
 }
 
 /* Subform Section Box */
 .profile-section-box {
-    background-color: rgba(22, 30, 24, 0.5);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 10px;
     padding: 16px;
@@ -859,7 +837,7 @@
 }
 
 .credentials-section-box {
-    background-color: rgba(44, 58, 47, 0.35);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 10px;
     padding: 16px;
@@ -873,7 +851,7 @@
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
     color: var(--accent-yellow);
 }
@@ -890,7 +868,7 @@
 
 .form-input {
     height: 42px;
-    background-color: rgba(22, 30, 24, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 0 14px;
@@ -904,7 +882,7 @@
 
 .form-input:focus {
     border-color: var(--accent-yellow);
-    box-shadow: 0 0 0 2px rgba(255, 216, 95, 0.15);
+    box-shadow: 0 0 0 2px var(--accent-signal-soft);
 }
 
 /* Password Input with Visibility Toggle Button */
@@ -958,14 +936,14 @@
 
 .checkbox-label code {
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 .vip-text {
     display: flex;
     align-items: center;
     gap: 4px;
-    color: #38bdf8;
+    color: var(--status-info);
     font-weight: 600;
 }
 
@@ -984,7 +962,7 @@
     border-radius: 8px;
     color: var(--text-muted);
     cursor: pointer;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
 }
 
@@ -997,10 +975,10 @@
     height: 40px;
     padding: 0 20px;
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
     border: none;
     border-radius: 8px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -1012,13 +990,13 @@
 }
 
 .btn-submit-admin {
-    box-shadow: 0 0 12px rgba(255, 216, 95, 0.3);
+    box-shadow: 0 0 12px var(--accent-signal-border);
 }
 
 /* Already Customer Linking Styles */
 .already-customer-box {
-    background-color: rgba(255, 216, 95, 0.06);
-    border: 1px solid rgba(255, 216, 95, 0.25);
+    background-color: var(--accent-signal-soft);
+    border: 1px solid var(--accent-signal-soft);
     border-radius: 8px;
     padding: 12px;
     display: flex;
@@ -1065,10 +1043,10 @@
     top: calc(100% + 4px);
     left: 0;
     right: 0;
-    background-color: #1a241c;
-    border: 1px solid rgba(255, 216, 95, 0.4);
+    background-color: var(--surface-sheet);
+    border: 1px solid var(--accent-signal-border);
     border-radius: 8px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 12px 36px rgba(19, 23, 28, 0.52);
     max-height: 220px;
     overflow-y: auto;
     z-index: 99;
@@ -1079,7 +1057,7 @@
     font-size: 10px;
     font-weight: 700;
     color: var(--accent-yellow);
-    background-color: rgba(22, 30, 24, 0.8);
+    background-color: var(--surface-sheet);
     border-bottom: 1px solid var(--border-glass);
 }
 
@@ -1091,12 +1069,12 @@
 .dropdown-item {
     padding: 10px 12px;
     cursor: pointer;
-    border-bottom: 1px solid rgba(255, 216, 95, 0.08);
+    border-bottom: 1px solid var(--accent-signal-soft);
     transition: background-color 0.15s ease;
 }
 
 .dropdown-item:hover {
-    background-color: rgba(255, 216, 95, 0.12);
+    background-color: var(--accent-signal-soft);
 }
 
 .item-main {
@@ -1147,5 +1125,29 @@
     .primary-btn, .secondary-btn {
         width: 100%;
         justify-content: center;
+    }
+}
+
+
+/* Unified Tablet/Mobile Sidebar Collapse */
+@media (max-width: 1024px) {
+    .users-wrapper {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .users-header {
+        height: auto;
+        min-height: 60px;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .users-main {
+        padding: 14px;
+    }
+    .form-grid-2col {
+        grid-template-columns: 1fr;
     }
 }

@@ -2,9 +2,9 @@
     display: flex;
     min-height: 100vh;
     min-height: 100dvh;
-    background-color: var(--bg-olive-dark);
+    background-color: var(--surface-canvas);
     color: var(--text-main);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .staff-sched-wrapper {
@@ -28,7 +28,6 @@
     position: sticky;
     top: 0;
     z-index: 10;
-    backdrop-filter: blur(12px);
 }
 
 .staff-sched-header .header-left {
@@ -51,10 +50,10 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background-color: rgba(44, 58, 47, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     padding: 3px 8px;
     border-radius: 4px;
@@ -72,11 +71,11 @@
     align-items: center;
     gap: 6px;
     background-color: rgba(255, 216, 95, 0.1);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
     padding: 8px 14px;
     border-radius: 6px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -85,7 +84,7 @@
 
 .nav-link-btn:hover {
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
 }
 
 /* Main Content */
@@ -108,7 +107,7 @@
     border: 1px solid var(--border-glass);
     border-radius: 12px;
     padding: 16px 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 24px rgba(20, 25, 31, 0.08);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -136,7 +135,7 @@
 }
 
 .nav-arrow-btn {
-    background-color: rgba(22, 30, 24, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-main);
     padding: 6px 12px;
@@ -152,10 +151,10 @@
 }
 
 .btn-today {
-    background-color: rgba(255, 216, 95, 0.15);
+    background-color: var(--accent-signal-soft);
     border-color: var(--accent-yellow);
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
 }
 
@@ -166,7 +165,7 @@
 }
 
 .day-card-btn {
-    background-color: rgba(22, 30, 24, 0.5);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 12px 8px;
@@ -180,25 +179,25 @@
 }
 
 .day-card-btn:hover {
-    border-color: rgba(255, 216, 95, 0.5);
+    border-color: var(--accent-signal-border);
     color: var(--text-main);
-    background-color: rgba(255, 216, 95, 0.05);
+    background-color: var(--accent-signal-soft);
 }
 
 .day-card-btn.day-active {
-    background-color: rgba(255, 216, 95, 0.15);
+    background-color: var(--accent-signal-soft);
     border-color: var(--accent-yellow);
     color: var(--accent-yellow);
-    box-shadow: 0 0 16px rgba(255, 216, 95, 0.2);
+    box-shadow: 0 0 16px var(--accent-signal-border);
 }
 
 .day-card-btn.day-is-today .day-name {
-    color: #38bdf8;
+    color: var(--status-info);
     font-weight: 700;
 }
 
 .day-name {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.05em;
 }
@@ -214,10 +213,10 @@
 }
 
 .day-task-count-badge {
-    background-color: rgba(44, 58, 47, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 9px;
     padding: 2px 6px;
     border-radius: 10px;
@@ -226,7 +225,7 @@
 
 .day-card-btn.day-active .day-task-count-badge {
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
     font-weight: 700;
 }
 
@@ -243,7 +242,7 @@
     border: 1px solid var(--border-glass);
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 24px rgba(20, 25, 31, 0.08);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -271,12 +270,12 @@
 }
 
 .sched-filter-select {
-    background-color: rgba(22, 30, 24, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-main);
     padding: 6px 12px;
     border-radius: 6px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     cursor: pointer;
 }
@@ -294,7 +293,7 @@
 }
 
 .sched-task-card {
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 16px;
@@ -305,8 +304,8 @@
 }
 
 .sched-task-card:hover {
-    border-color: rgba(255, 216, 95, 0.4);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    border-color: var(--accent-signal-border);
+    box-shadow: 0 4px 16px rgba(20, 25, 31, 0.08);
 }
 
 .task-card-header-row {
@@ -324,7 +323,7 @@
 }
 
 .priority-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 700;
     padding: 3px 8px;
@@ -335,7 +334,7 @@
 .priority-urgent {
     background-color: rgba(239, 68, 68, 0.2);
     border: 1px solid #ef4444;
-    color: #fca5a5;
+    color: var(--status-error);
 }
 
 .priority-high {
@@ -347,7 +346,7 @@
 .priority-standard {
     background-color: rgba(234, 179, 8, 0.15);
     border: 1px solid #eab308;
-    color: #fde047;
+    color: var(--status-warning);
 }
 
 .priority-low {
@@ -364,10 +363,10 @@
 }
 
 .bay-badge-pill {
-    background-color: rgba(44, 58, 47, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     padding: 4px 10px;
     border-radius: 4px;
@@ -382,7 +381,7 @@
 
 .task-vehicle-box {
     background-color: rgba(15, 20, 16, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--surface-subtle);
     border-radius: 6px;
     padding: 10px 14px;
     display: flex;
@@ -401,7 +400,7 @@
     align-items: center;
     gap: 8px;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 .workorder-link {
@@ -418,7 +417,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-muted);
     flex-wrap: wrap;
@@ -431,7 +430,7 @@
 }
 
 .tech-highlight {
-    color: #38bdf8;
+    color: var(--status-info);
     font-weight: 600;
 }
 
@@ -447,7 +446,7 @@
 }
 
 .empty-sched-state p {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
     margin: 0;
 }
@@ -464,7 +463,7 @@
     border: 1px solid var(--border-glass);
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 24px rgba(20, 25, 31, 0.08);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -477,7 +476,7 @@
 }
 
 .bay-util-row {
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 6px;
     padding: 10px 12px;
@@ -495,11 +494,11 @@
 .bay-sub {
     font-size: 10px;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 .bay-load-badge {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
     padding: 2px 8px;
@@ -508,7 +507,7 @@
 
 .load-high {
     background-color: rgba(239, 68, 68, 0.2);
-    color: #fca5a5;
+    color: var(--status-error);
     border: 1px solid #ef4444;
 }
 
@@ -520,8 +519,8 @@
 
 .load-light {
     background-color: rgba(56, 189, 248, 0.2);
-    color: #7dd3fc;
-    border: 1px solid #38bdf8;
+    color: var(--status-info);
+    border: 1px solid var(--status-info);
 }
 
 .mobile-menu-btn {
@@ -532,7 +531,7 @@
     height: 36px;
     border-radius: 6px;
     border: 1px solid var(--border-glass);
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     color: var(--text-main);
     cursor: pointer;
 }
@@ -553,5 +552,22 @@
 @media (max-width: 768px) {
     .week-days-grid {
         grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .staff-sched-header {
+        height: auto;
+        min-height: 60px;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .staff-sched-main {
+        padding: 14px;
+    }
+    .staff-sched-header .header-right {
+        width: 100%;
+        justify-content: space-between;
     }
 }

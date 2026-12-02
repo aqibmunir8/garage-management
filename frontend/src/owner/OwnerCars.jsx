@@ -645,8 +645,10 @@ export default function OwnerCars() {
                                                 {vehicle.owner_name && (
                                                     <div className="v-owner-bar">
                                                         <span className="v-id-label">OWNER:</span>
-                                                        <span className="v-owner-name font-mono">{vehicle.owner_name}</span>
-                                                        {vehicle.is_vip && <span className="vip-star" title="VIP Client">★</span>}
+                                                        <span className="v-owner-name font-mono">
+                                                            {vehicle.owner_name}
+                                                            {vehicle.is_vip && <span className="vip-star" title="VIP Client">★</span>}
+                                                        </span>
                                                     </div>
                                                 )}
                                                 <div className="v-vin-bar">
@@ -695,7 +697,7 @@ export default function OwnerCars() {
                                                 </div>
                                                 <div className="v-metric-item">
                                                     <span className="v-metric-lbl">Total Spent</span>
-                                                    <span className="v-metric-val" style={{ color: '#ffd85f' }}>
+                                                    <span className="v-metric-val" style={{ color: '#D9480F' }}>
                                                         {formatCurrency(vehicle.total_spent || 0)}
                                                     </span>
                                                 </div>
@@ -909,7 +911,7 @@ export default function OwnerCars() {
                                             </span>
                                         ))}
                                         {slotMeta.breaks.map((b, idx) => (
-                                            <span key={idx} style={{ fontSize: '11px', background: 'rgba(245, 158, 11, 0.12)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.3)', padding: '2px 8px', borderRadius: '12px' }}>
+                                            <span key={idx} style={{ fontSize: '11px', background: 'rgba(245, 158, 11, 0.12)', color: '#B45309', border: '1px solid rgba(245, 158, 11, 0.3)', padding: '2px 8px', borderRadius: '12px' }}>
                                                 ☕ Break: {b.time_label}
                                             </span>
                                         ))}
@@ -921,7 +923,7 @@ export default function OwnerCars() {
                                         Checking workshop slot availability...
                                     </div>
                                 ) : !slotMeta.isOpen ? (
-                                    <div style={{ textAlign: 'center', padding: '16px', color: '#f87171', background: 'rgba(239, 68, 68, 0.08)', borderRadius: '8px', border: '1px solid rgba(239, 68, 68, 0.2)' }}>
+                                    <div style={{ textAlign: 'center', padding: '16px', color: '#B91C1C', background: 'rgba(239, 68, 68, 0.08)', borderRadius: '8px', border: '1px solid rgba(239, 68, 68, 0.2)' }}>
                                         {slotMeta.reason || 'Workshop is closed on this date. Please choose another operating day.'}
                                     </div>
                                 ) : availableSlots.length === 0 ? (

@@ -33,6 +33,39 @@ export default function AuditLog() {
     const [stats, setStats] = useState({ events24h: 0, criticalAlerts: 0, topActors: [] });
     const [isLoading, setIsLoading] = useState(true);
     const [isLoadingMore, setIsLoadingMore] = useState(false);
+    const [copiedEventId, setCopiedEventId] = useState(null);
+
+    const formatPayloadText = (event) => {
+        if (event.raw_payload && typeof event.raw_payload === 'object') {
+            try {
+                return JSON.stringify(event.raw_payload, null, 2);
+            } catch {
+                // fallback to string payload
+            }
+        }
+        if (typeof event.payload === 'string') {
+            try {
+                return JSON.stringify(JSON.parse(event.payload), null, 2);
+            } catch {
+                return event.payload;
+            }
+        }
+        return event.payload ? String(event.payload) : '';
+    };
+
+    const handleCopyPayload = async (eventId, text) => {
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+            }
+            setCopiedEventId(eventId);
+            setTimeout(() => {
+                setCopiedEventId((prev) => (prev === eventId ? null : prev));
+            }, 1800);
+        } catch {
+            // Clipboard permission ignored silently
+        }
+    };
 
     const fetchLogs = useCallback(
         async (currentOffset = 0, append = false) => {
@@ -157,6 +190,27 @@ export default function AuditLog() {
                 {/* Scrollable Main Area */}
                 <main className="audit-main">
                     <div className="content-container">
+                        {/* Mobile Search Bar */}
+                        <div className="mobile-audit-search">
+                            <SearchIcon className="search-icon" fontSize="small" />
+                            <input
+                                type="text"
+                                placeholder="Search event stream, action, or work order ID..."
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+                            {searchTerm && (
+                                <button
+                                    type="button"
+                                    className="search-clear-btn"
+                                    onClick={() => setSearchTerm('')}
+                                    aria-label="Clear search"
+                                >
+                                    <CloseIcon fontSize="inherit" />
+                                </button>
+                            )}
+                        </div>
+
                         {/* Header Title & Filter Actions */}
                         <div className="page-header">
                             <div>
@@ -298,13 +352,13 @@ export default function AuditLog() {
                         {/* Event Stream Timeline */}
                         <div className="stream-card">
                             <div className="stream-header">
-                                <div>
+                                <div className="stream-header-meta">
                                     <h3>Event Stream ({total} Total Logs)</h3>
-                                    <p style={{ fontSize: '11px', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
+                                    <p className="stream-header-sub">
                                         Showing {logs.length} of {total} recorded events
                                     </p>
                                 </div>
-                                <div className="live-status">
+                                <div className="live-status font-mono">
                                     <span className="pulse-dot"></span>
                                     <span>Live Event Stream</span>
                                 </div>
@@ -325,52 +379,68 @@ export default function AuditLog() {
                                         No audit events found matching the filter criteria.
                                     </div>
                                 ) : (
-                                    logs.map((event) => (
-                                        <div key={event.id} className="timeline-item">
-                                            {/* Icon Column */}
-                                            <div className={`timeline-icon-box type-${event.type}`}>
-                                                {event.type === 'critical' && <GppBadIcon fontSize="small" />}
-                                                {event.type === 'status_change' && (
-                                                    <span className="icon-text">{event.initials}</span>
-                                                )}
-                                                {event.type === 'inventory' && <Inventory2Icon fontSize="small" />}
-                                                {event.type === 'creation' && <AddCircleIcon fontSize="small" />}
-                                            </div>
+                                    logs.map((event) => {
+                                        const formattedPayload = event.payload ? formatPayloadText(event) : '';
+                                        const isCopied = copiedEventId === event.id;
+                                        return (
+                                            <div key={event.id} className="timeline-item">
+                                                {/* Icon Column */}
+                                                <div className={`timeline-icon-box type-${event.type}`}>
+                                                    {event.type === 'critical' && <GppBadIcon fontSize="small" />}
+                                                    {event.type === 'status_change' && (
+                                                        <span className="icon-text">{event.initials}</span>
+                                                    )}
+                                                    {event.type === 'inventory' && <Inventory2Icon fontSize="small" />}
+                                                    {event.type === 'creation' && <AddCircleIcon fontSize="small" />}
+                                                </div>
 
-                                            {/* Event Content Column */}
-                                            <div className="timeline-content">
-                                                <div className="content-left">
-                                                    <div className="event-title-line">
-                                                        <span className="actor-name">{event.actor}</span>
-                                                        <span className="action-text">{event.action}</span>
-                                                        {event.targetId && (
-                                                            <span className="target-id font-mono">{event.targetId}</span>
+                                                {/* Event Content Column */}
+                                                <div className="timeline-content">
+                                                    <div className="content-left">
+                                                        <div className="event-title-line">
+                                                            <span className="actor-name">{event.actor}</span>
+                                                            <span className="action-text">{event.action}</span>
+                                                            {event.targetId && (
+                                                                <span className="target-id font-mono">{event.targetId}</span>
+                                                            )}
+                                                            {event.badge && (
+                                                                <span className={`badge badge-${event.badgeType}`}>
+                                                                    {event.badge}
+                                                                </span>
+                                                            )}
+                                                        </div>
+
+                                                        {event.description && (
+                                                            <p className="event-desc">{event.description}</p>
                                                         )}
-                                                        {event.badge && (
-                                                            <span className={`badge badge-${event.badgeType}`}>
-                                                                {event.badge}
-                                                            </span>
+
+                                                        {formattedPayload && (
+                                                            <div className="audit-json-card">
+                                                                <div className="audit-json-header font-mono">
+                                                                    <span className="audit-json-tag">JSON PAYLOAD</span>
+                                                                    <button
+                                                                        type="button"
+                                                                        className={`audit-json-copy ${isCopied ? 'copied' : ''}`}
+                                                                        onClick={() => handleCopyPayload(event.id, formattedPayload)}
+                                                                    >
+                                                                        {isCopied ? 'Copied ✓' : 'Copy JSON'}
+                                                                    </button>
+                                                                </div>
+                                                                <pre className="code-block font-mono">
+                                                                    <code>{formattedPayload}</code>
+                                                                </pre>
+                                                            </div>
                                                         )}
                                                     </div>
 
-                                                    {event.description && (
-                                                        <p className="event-desc">{event.description}</p>
-                                                    )}
-
-                                                    {event.payload && (
-                                                        <pre className="code-block font-mono">
-                                                            <code>{event.payload}</code>
-                                                        </pre>
-                                                    )}
-                                                </div>
-
-                                                <div className="content-right font-mono">
-                                                    <span className="time-text">{event.time}</span>
-                                                    <span className="date-text">{event.date}</span>
+                                                    <div className="content-right font-mono">
+                                                        <span className="time-text">{event.time}</span>
+                                                        <span className="date-text">{event.date}</span>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    ))
+                                        );
+                                    })
                                 )}
                             </div>
 

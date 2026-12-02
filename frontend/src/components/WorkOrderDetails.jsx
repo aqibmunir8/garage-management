@@ -757,10 +757,10 @@ export default function WorkOrderDetails() {
                                             gap: '6px',
                                             backgroundColor: 'rgba(239, 68, 68, 0.12)',
                                             border: '1px solid rgba(239, 68, 68, 0.4)',
-                                            color: '#f87171',
+                                            color: '#B91C1C',
                                             padding: '8px 16px',
                                             borderRadius: '8px',
-                                            fontFamily: "'JetBrains Mono', monospace",
+                                            fontFamily: "var(--font-mono)",
                                             fontSize: '12px',
                                             fontWeight: '700',
                                             cursor: 'pointer',
@@ -784,10 +784,10 @@ export default function WorkOrderDetails() {
                                             gap: '6px',
                                             backgroundColor: 'rgba(52, 211, 153, 0.12)',
                                             border: '1px solid rgba(52, 211, 153, 0.4)',
-                                            color: '#34d399',
+                                            color: '#15803D',
                                             padding: '8px 16px',
                                             borderRadius: '8px',
-                                            fontFamily: "'JetBrains Mono', monospace",
+                                            fontFamily: "var(--font-mono)",
                                             fontSize: '12px',
                                             fontWeight: '700',
                                             cursor: 'pointer',
@@ -1056,7 +1056,7 @@ export default function WorkOrderDetails() {
                                             </span>
                                             <h3>Inspection Photos & Car Media</h3>
                                             {order.media && order.media.length > 0 && (
-                                                <span className="font-mono" style={{ backgroundColor: 'rgba(255, 216, 95, 0.15)', color: 'var(--accent-yellow)', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 700 }}>
+                                                <span className="font-mono" style={{ backgroundColor: 'rgba(217, 72, 15, 0.25)', color: 'var(--accent-yellow)', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 700 }}>
                                                     {order.media.length}
                                                 </span>
                                             )}
@@ -1316,7 +1316,7 @@ export default function WorkOrderDetails() {
                                 <div className="form-group">
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                                         <label style={{ margin: 0 }}>SELECT SPARE PART FROM INVENTORY</label>
-                                        <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                                        <span style={{ fontSize: '11px', color: 'var(--ink-secondary)' }}>
                                             {inventoryList.length} items loaded
                                         </span>
                                     </div>
@@ -1437,7 +1437,7 @@ export default function WorkOrderDetails() {
                 >
                     <div
                         style={{
-                            backgroundColor: 'var(--bg-olive-card, #202b22)',
+                            backgroundColor: 'var(--bg-olive-card, var(--surface-sheet))',
                             border: '1px solid rgba(239, 68, 68, 0.4)',
                             borderRadius: '12px',
                             maxWidth: '480px',
@@ -1454,7 +1454,7 @@ export default function WorkOrderDetails() {
                                     height: '40px',
                                     borderRadius: '8px',
                                     backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                                    color: '#f87171',
+                                    color: '#B91C1C',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -1463,10 +1463,10 @@ export default function WorkOrderDetails() {
                                 <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>warning</span>
                             </div>
                             <div>
-                                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--text-main, #f0f4f1)' }}>
+                                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--text-main, var(--ink-primary))' }}>
                                     Delete Work Order
                                 </h3>
-                                <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted, #a3b1a6)' }}>
+                                <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted, var(--ink-secondary))' }}>
                                     Confirm complete removal from workshop queue
                                 </p>
                             </div>
@@ -1475,7 +1475,7 @@ export default function WorkOrderDetails() {
                         <div
                             style={{
                                 backgroundColor: 'rgba(22, 30, 24, 0.8)',
-                                border: '1px solid rgba(255, 216, 95, 0.15)',
+                                border: '1px solid rgba(217, 72, 15, 0.25)',
                                 borderRadius: '8px',
                                 padding: '14px',
                                 marginBottom: '16px',
@@ -1500,7 +1500,7 @@ export default function WorkOrderDetails() {
                                         textTransform: 'uppercase',
                                         fontSize: '11px',
                                         fontWeight: 700,
-                                        color: '#38bdf8',
+                                        color: '#0369A1',
                                         backgroundColor: 'rgba(56, 189, 248, 0.12)',
                                         padding: '2px 8px',
                                         borderRadius: '4px',
@@ -1524,7 +1524,7 @@ export default function WorkOrderDetails() {
                                     height: '38px',
                                     padding: '0 16px',
                                     backgroundColor: 'transparent',
-                                    border: '1px solid var(--border-glass, rgba(255, 216, 95, 0.15))',
+                                    border: '1px solid var(--border-glass, rgba(217, 72, 15, 0.25))',
                                     color: 'var(--text-muted)',
                                     borderRadius: '6px',
                                     cursor: 'pointer',
@@ -1596,7 +1596,7 @@ export default function WorkOrderDetails() {
                                         height: '36px',
                                         borderRadius: '8px',
                                         backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                                        color: '#f87171',
+                                        color: '#B91C1C',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
@@ -1605,7 +1605,7 @@ export default function WorkOrderDetails() {
                                     <span className="material-symbols-outlined" style={{ fontSize: '22px' }}>warning</span>
                                 </div>
                                 <div>
-                                    <h3 style={{ margin: 0, fontSize: '17px', color: '#f0f4f1' }}>
+                                    <h3 style={{ margin: 0, fontSize: '17px', color: 'var(--ink-primary)' }}>
                                         Remove Line Item
                                     </h3>
                                     <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -1632,7 +1632,7 @@ export default function WorkOrderDetails() {
                         <div
                             style={{
                                 backgroundColor: 'rgba(0, 0, 0, 0.3)',
-                                border: '1px solid rgba(255, 216, 95, 0.15)',
+                                border: '1px solid rgba(217, 72, 15, 0.25)',
                                 borderRadius: '8px',
                                 padding: '14px',
                                 margin: '16px 0',
@@ -1650,7 +1650,7 @@ export default function WorkOrderDetails() {
                                     {formatCurrency(deleteItemTarget.total_price || (deleteItemTarget.quantity_or_hours * deleteItemTarget.unit_price) || 0)}
                                 </span>
                             </div>
-                            <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-main, #f0f4f1)', marginBottom: '4px' }}>
+                            <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-main, var(--ink-primary))', marginBottom: '4px' }}>
                                 {deleteItemTarget.description}
                             </div>
                             {deleteItemTarget.sku && (
@@ -1659,8 +1659,8 @@ export default function WorkOrderDetails() {
                                 </div>
                             )}
                             <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', gap: '16px', marginTop: '6px' }}>
-                                <span>Quantity / Hours: <strong style={{ color: '#fff' }}>{parseFloat(deleteItemTarget.quantity_or_hours).toFixed(2)}</strong></span>
-                                <span>Rate: <strong style={{ color: '#fff' }}>{formatCurrency(deleteItemTarget.unit_price)}</strong></span>
+                                <span>Quantity / Hours: <strong style={{ color: 'var(--ink-primary)' }}>{parseFloat(deleteItemTarget.quantity_or_hours).toFixed(2)}</strong></span>
+                                <span>Rate: <strong style={{ color: 'var(--ink-primary)' }}>{formatCurrency(deleteItemTarget.unit_price)}</strong></span>
                             </div>
                         </div>
 
@@ -1677,7 +1677,7 @@ export default function WorkOrderDetails() {
                                     height: '38px',
                                     padding: '0 16px',
                                     backgroundColor: 'transparent',
-                                    border: '1px solid var(--border-glass, rgba(255, 216, 95, 0.15))',
+                                    border: '1px solid var(--border-glass, rgba(217, 72, 15, 0.25))',
                                     color: 'var(--text-muted)',
                                     borderRadius: '6px',
                                     cursor: 'pointer',
@@ -1782,18 +1782,18 @@ export default function WorkOrderDetails() {
                         style={{
                             width: '100%',
                             maxWidth: '560px',
-                            backgroundColor: '#161e18',
+                            backgroundColor: 'var(--surface-canvas)',
                             border: '1px solid rgba(52, 211, 153, 0.3)',
                             borderRadius: '14px',
                             padding: '24px',
                             boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8)',
-                            color: '#f1f5f9',
+                            color: 'var(--ink-primary)',
                         }}
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <span className="material-symbols-outlined" style={{ fontSize: '26px', color: '#34d399' }}>edit_calendar</span>
+                                <span className="material-symbols-outlined" style={{ fontSize: '26px', color: '#15803D' }}>edit_calendar</span>
                                 <div>
                                     <h3 style={{ margin: 0, fontSize: '18px' }}>Edit Workshop Schedule</h3>
                                     <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -1829,7 +1829,7 @@ export default function WorkOrderDetails() {
                                         background: 'rgba(0, 0, 0, 0.4)',
                                         border: '1px solid rgba(255, 255, 255, 0.15)',
                                         borderRadius: '8px',
-                                        color: '#f1f5f9',
+                                        color: 'var(--ink-primary)',
                                     }}
                                     required
                                 >
@@ -1860,7 +1860,7 @@ export default function WorkOrderDetails() {
                                         background: 'rgba(0, 0, 0, 0.4)',
                                         border: '1px solid rgba(255, 255, 255, 0.15)',
                                         borderRadius: '8px',
-                                        color: '#f1f5f9',
+                                        color: 'var(--ink-primary)',
                                         fontFamily: 'monospace',
                                     }}
                                     required
@@ -1870,7 +1870,7 @@ export default function WorkOrderDetails() {
                             {/* Slot Selection */}
                             <div style={{ marginBottom: '14px' }}>
                                 <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '6px', textTransform: 'uppercase' }}>
-                                    Select Bay Time Slot * {editScheduleForm.start_time && <span style={{ color: '#34d399' }}>({editScheduleForm.start_time} - {editScheduleForm.end_time})</span>}
+                                    Select Bay Time Slot * {editScheduleForm.start_time && <span style={{ color: '#15803D' }}>({editScheduleForm.start_time} - {editScheduleForm.end_time})</span>}
                                 </label>
                                 {isSlotsLoading ? (
                                     <div style={{ textAlign: 'center', padding: '12px', color: 'var(--text-muted)', fontSize: '12px' }}>
@@ -1899,7 +1899,7 @@ export default function WorkOrderDetails() {
                                                         borderRadius: '6px',
                                                         border: isSelected ? '1px solid #10b981' : '1px solid rgba(255, 255, 255, 0.1)',
                                                         background: isSelected ? '#10b981' : slot.is_available ? 'rgba(16, 185, 129, 0.1)' : 'rgba(255, 255, 255, 0.04)',
-                                                        color: isSelected ? '#000' : slot.is_available ? '#34d399' : 'var(--text-muted)',
+                                                        color: isSelected ? '#FFFFFF' : slot.is_available ? '#15803D' : 'var(--text-muted)',
                                                         fontWeight: isSelected ? 700 : 500,
                                                         cursor: slot.is_available || isSelected ? 'pointer' : 'not-allowed',
                                                         fontSize: '11px',
@@ -1928,7 +1928,7 @@ export default function WorkOrderDetails() {
                                         background: 'rgba(0, 0, 0, 0.4)',
                                         border: '1px solid rgba(255, 255, 255, 0.15)',
                                         borderRadius: '8px',
-                                        color: '#f1f5f9',
+                                        color: 'var(--ink-primary)',
                                     }}
                                 >
                                     <option value="">Unassigned</option>
@@ -1948,7 +1948,7 @@ export default function WorkOrderDetails() {
                                     style={{
                                         background: 'none',
                                         border: '1px solid rgba(239, 68, 68, 0.4)',
-                                        color: '#f87171',
+                                        color: '#B91C1C',
                                         padding: '8px 14px',
                                         borderRadius: '6px',
                                         fontSize: '12px',

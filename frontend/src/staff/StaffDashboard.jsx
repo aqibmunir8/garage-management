@@ -188,27 +188,27 @@ export default function StaffDashboard() {
                                     Monitor incoming vehicle intakes, advance diagnostic states, allocate inventory parts, and log labor hours.
                                 </p>
                             </div>
-                            <div style={{ display: 'flex', gap: '10px' }}>
+                            <div className="staff-intro-actions" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                                 <button
                                     className="secondary-btn"
                                     style={{
                                         display: 'inline-flex',
                                         alignItems: 'center',
                                         gap: '6px',
-                                        backgroundColor: 'rgba(255, 216, 95, 0.1)',
-                                        border: '1px solid rgba(255, 216, 95, 0.3)',
-                                        color: 'var(--accent-yellow)',
+                                        backgroundColor: 'var(--accent-signal-soft)',
+                                        border: '1px solid var(--accent-signal-border)',
+                                        color: 'var(--accent-signal)',
                                         padding: '10px 16px',
                                         borderRadius: '8px',
-                                        fontFamily: "'JetBrains Mono', monospace",
-                                        fontSize: '12px',
-                                        fontWeight: '700',
+                                        fontFamily: "var(--font-sans)",
+                                        fontSize: '0.84rem',
+                                        fontWeight: '600',
                                         cursor: 'pointer',
                                     }}
                                     onClick={() => navigate('/staff/schedules')}
                                 >
                                     <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>calendar_month</span>
-                                    <span>VIEW SCHEDULES</span>
+                                    <span>View Schedules</span>
                                 </button>
 
                                 <button
@@ -216,7 +216,7 @@ export default function StaffDashboard() {
                                     onClick={() => navigate('/intake')}
                                 >
                                     <DirectionsCarIcon fontSize="small" />
-                                    <span>NEW VEHICLE INTAKE</span>
+                                    <span>New Vehicle Intake</span>
                                 </button>
                             </div>
                         </div>
@@ -287,7 +287,7 @@ export default function StaffDashboard() {
                                 <button
                                     className={`tab-btn ${statusFilter === 'scheduled' ? 'active' : ''}`}
                                     onClick={() => setStatusFilter('scheduled')}
-                                    style={statusFilter === 'scheduled' ? { backgroundColor: 'rgba(52, 211, 153, 0.2)', color: '#34d399', borderColor: '#34d399' } : {}}
+                                    style={statusFilter === 'scheduled' ? { backgroundColor: 'rgba(52, 211, 153, 0.2)', color: '#15803D', borderColor: '#15803D' } : {}}
                                 >
                                     Scheduled ({metrics.scheduled})
                                 </button>

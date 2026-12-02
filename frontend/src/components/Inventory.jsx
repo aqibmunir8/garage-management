@@ -389,12 +389,12 @@ export default function Inventory() {
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '6px',
-                                    backgroundColor: 'rgba(255, 216, 95, 0.1)',
-                                    border: '1px solid rgba(255, 216, 95, 0.25)',
+                                    backgroundColor: 'rgba(217, 72, 15, 0.25)',
+                                    border: '1px solid rgba(217, 72, 15, 0.25)',
                                     color: 'var(--accent-yellow)',
                                     padding: '6px 12px',
                                     borderRadius: '6px',
-                                    fontFamily: "'JetBrains Mono', monospace",
+                                    fontFamily: "var(--font-mono)",
                                     fontSize: '11px',
                                     fontWeight: '700',
                                 }}
@@ -480,7 +480,7 @@ export default function Inventory() {
                                         onClick={openSettingsModal}
                                         style={{ cursor: 'pointer' }}
                                     >
-                                        <span className="material-symbols-outlined" style={{ fontSize: '15px', color: '#ffd85f' }}>
+                                        <span className="material-symbols-outlined" style={{ fontSize: '15px', color: '#D9480F' }}>
                                             {valuationMethod === 'fifo' ? 'trending_up' : valuationMethod === 'lifo' ? 'layers' : 'tune'}
                                         </span>
                                         <span>METHOD: <strong>{valuationMethod ? valuationMethod.toUpperCase() : 'FIFO'}</strong></span>
@@ -506,7 +506,7 @@ export default function Inventory() {
                                             <th className="text-right">Selling Price ({currency.code || currency.symbol})</th>
                                             <th className="text-center">Status</th>
                                             {isAdmin ? (
-                                                <th className="text-right">Actions</th>
+                                                <th className="text-center">Actions</th>
                                             ) : (
                                                 <th className="text-center">Access & Details</th>
                                             )}
@@ -831,20 +831,20 @@ export default function Inventory() {
                         {/* Multi-Batch Valuation Info Card */}
                         <div style={{
                             padding: '10px 14px',
-                            background: 'rgba(255, 216, 95, 0.08)',
-                            border: '1px solid rgba(255, 216, 95, 0.25)',
+                            background: 'rgba(217, 72, 15, 0.25)',
+                            border: '1px solid rgba(217, 72, 15, 0.25)',
                             borderRadius: '8px',
                             marginBottom: '16px',
                             fontSize: '12px',
-                            color: '#e2e8f0',
+                            color: 'var(--ink-primary)',
                             display: 'flex',
                             gap: '8px',
                             alignItems: 'flex-start'
                         }}>
-                            <span className="material-symbols-outlined" style={{ color: '#ffd85f', fontSize: '18px', flexShrink: 0 }}>info</span>
+                            <span className="material-symbols-outlined" style={{ color: '#D9480F', fontSize: '18px', flexShrink: 0 }}>info</span>
                             <div>
                                 <strong>Multi-Batch Price Retention:</strong> Earlier stock batches retain their older purchase & selling prices.
-                                This new batch will be added with its new price under SKU <code style={{ color: '#ffd85f' }}>{restockTarget.sku}</code> and sold according to <strong style={{ color: '#ffd85f' }}>{valuationMethod ? valuationMethod.toUpperCase() : 'FIFO'}</strong>.
+                                This new batch will be added with its new price under SKU <code style={{ color: '#D9480F' }}>{restockTarget.sku}</code> and sold according to <strong style={{ color: '#D9480F' }}>{valuationMethod ? valuationMethod.toUpperCase() : 'FIFO'}</strong>.
                             </div>
                         </div>
 
@@ -949,7 +949,7 @@ export default function Inventory() {
                     <div className="inventory-modal-content" onClick={(e) => e.stopPropagation()}>
                         <div className="modal-header">
                             <div className="modal-title-group">
-                                <span className="material-symbols-outlined modal-header-icon" style={{ color: '#38bdf8' }}>edit_note</span>
+                                <span className="material-symbols-outlined modal-header-icon" style={{ color: '#0369A1' }}>edit_note</span>
                                 <div>
                                     <h3 className="modal-title">Edit Inventory Part</h3>
                                     <p className="modal-subtitle">Update pricing and catalog details for <code>{editTarget.sku}</code></p>
@@ -1020,7 +1020,7 @@ export default function Inventory() {
                                         value={editFormData.selling_price}
                                         onChange={(e) => setEditFormData({ ...editFormData, selling_price: e.target.value })}
                                         className="font-mono"
-                                        style={{ borderColor: 'rgba(255, 216, 95, 0.5)', backgroundColor: 'rgba(255, 216, 95, 0.06)' }}
+                                        style={{ borderColor: 'rgba(217, 72, 15, 0.25)', backgroundColor: 'rgba(217, 72, 15, 0.25)' }}
                                         required
                                     />
                                 </div>

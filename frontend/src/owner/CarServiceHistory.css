@@ -4,9 +4,9 @@
     display: flex;
     min-height: 100vh;
     min-height: 100dvh;
-    background-color: var(--bg-olive-dark, #161e18);
-    color: var(--text-main, #f1f5f9);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-olive-dark, var(--surface-canvas));
+    color: var(--text-main, var(--ink-primary));
+    font-family: var(--font-sans);
 }
 
 .vin-history-wrapper {
@@ -22,7 +22,7 @@
     display: none;
     background: transparent;
     border: none;
-    color: var(--text-main, #f1f5f9);
+    color: var(--text-main, var(--ink-primary));
     cursor: pointer;
     padding: 6px;
     border-radius: 6px;
@@ -42,7 +42,6 @@
     position: sticky;
     top: 0;
     z-index: 10;
-    backdrop-filter: blur(12px);
 }
 
 .vin-history-header .header-left {
@@ -65,7 +64,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background-color: rgba(22, 30, 24, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 4px 8px;
@@ -75,7 +74,7 @@
     background: none;
     border: none;
     color: var(--text-main);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
     width: 260px;
     padding: 4px 6px;
@@ -88,11 +87,11 @@
 
 .vin-search-submit-btn {
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
     border: none;
     border-radius: 4px;
     padding: 6px 10px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
@@ -100,7 +99,7 @@
 }
 
 .vin-search-submit-btn:hover {
-    background-color: #ffe48a;
+    background-color: var(--accent-signal-hover);
 }
 
 .vin-history-header .header-right {
@@ -114,11 +113,11 @@
     align-items: center;
     gap: 6px;
     background-color: rgba(255, 216, 95, 0.1);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
     padding: 8px 14px;
     border-radius: 6px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -128,7 +127,7 @@
 
 .nav-link-btn:hover {
     background-color: var(--accent-yellow);
-    color: var(--bg-olive-dark);
+    color: #FFFFFF;
 }
 
 /* Main */
@@ -152,7 +151,7 @@
     border: 1px solid var(--border-glass);
     border-radius: 12px;
     padding: 24px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-sheet);
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -196,9 +195,9 @@
 
 .hero-vin-badge {
     background-color: rgba(15, 20, 16, 0.9);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    border: 1px solid var(--accent-signal-border);
     color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     padding: 4px 10px;
@@ -207,10 +206,10 @@
 }
 
 .hero-plate-badge {
-    background-color: rgba(44, 58, 47, 0.8);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     color: var(--text-main);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     padding: 4px 10px;
     border-radius: 4px;
@@ -220,7 +219,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     padding: 12px 18px;
@@ -228,7 +227,7 @@
 }
 
 .owner-title {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     color: var(--text-muted);
     text-transform: uppercase;
@@ -242,7 +241,7 @@
 .owner-contact-sub {
     font-size: 11px;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 /* Hero Stats Bar */
@@ -251,7 +250,7 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     background-color: rgba(15, 20, 16, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--surface-subtle);
     border-radius: 8px;
     padding: 16px 20px;
 }
@@ -263,7 +262,7 @@
 }
 
 .hero-stat-lbl {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-muted);
     text-transform: uppercase;
@@ -296,11 +295,11 @@
 }
 
 .events-count-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--accent-yellow);
     background-color: rgba(255, 216, 95, 0.1);
-    border: 1px solid rgba(255, 216, 95, 0.25);
+    border: 1px solid var(--accent-signal-soft);
     padding: 4px 10px;
     border-radius: 6px;
 }
@@ -320,7 +319,7 @@
     top: 20px;
     bottom: 20px;
     width: 2px;
-    background-color: rgba(255, 216, 95, 0.2);
+    background-color: var(--accent-signal-border);
     z-index: 1;
 }
 
@@ -330,7 +329,7 @@
     border: 1px solid var(--border-glass);
     border-radius: 12px;
     padding: 20px 24px 20px 60px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 6px 20px rgba(20, 25, 31, 0.08);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -346,7 +345,7 @@
     background-color: var(--accent-yellow);
     border: 3px solid var(--bg-olive-dark);
     z-index: 2;
-    box-shadow: 0 0 10px rgba(255, 216, 95, 0.5);
+    box-shadow: 0 0 10px var(--accent-signal-border);
 }
 
 .t-card-header {
@@ -377,13 +376,13 @@
 }
 
 .t-date-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--text-muted);
 }
 
 .t-status-pill {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 700;
     padding: 4px 10px;
@@ -399,31 +398,31 @@
 
 .status-ready {
     background-color: rgba(45, 212, 191, 0.15);
-    border: 1px solid #2dd4bf;
+    border: 1px solid var(--status-cyan);
     color: #5eead4;
 }
 
 .status-in-progress {
     background-color: rgba(251, 191, 36, 0.15);
-    border: 1px solid #fbbf24;
-    color: #fde047;
+    border: 1px solid var(--status-warning);
+    color: var(--status-warning);
 }
 
 .status-received {
     background-color: rgba(56, 189, 248, 0.15);
-    border: 1px solid #38bdf8;
-    color: #7dd3fc;
+    border: 1px solid var(--status-info);
+    color: var(--status-info);
 }
 
 .t-complaint-box {
-    background-color: rgba(22, 30, 24, 0.6);
+    background-color: var(--surface-sheet);
     border-left: 3px solid var(--accent-yellow);
     padding: 10px 14px;
     border-radius: 0 6px 6px 0;
 }
 
 .t-complaint-lbl {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     color: var(--text-muted);
     text-transform: uppercase;
@@ -449,22 +448,22 @@
 .t-items-table th {
     text-align: left;
     padding: 8px 10px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
     color: var(--text-muted);
-    background-color: rgba(22, 30, 24, 0.8);
+    background-color: var(--surface-sheet);
     border-bottom: 1px solid var(--border-glass);
     text-transform: uppercase;
 }
 
 .t-items-table td {
     padding: 8px 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--surface-subtle);
     color: var(--text-main);
 }
 
 .t-item-type-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 9px;
     font-weight: 700;
     padding: 2px 6px;
@@ -474,14 +473,14 @@
 
 .tag-part {
     background-color: rgba(56, 189, 248, 0.15);
-    color: #38bdf8;
+    color: var(--status-info);
     border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
 .tag-labor {
-    background-color: rgba(255, 216, 95, 0.15);
+    background-color: var(--accent-signal-soft);
     color: var(--accent-yellow);
-    border: 1px solid rgba(255, 216, 95, 0.3);
+    border: 1px solid var(--accent-signal-border);
 }
 
 /* Timeline Card Footer */
@@ -496,13 +495,13 @@
 }
 
 .t-footer-tech {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-muted);
 }
 
 .t-cost-total {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 15px;
     font-weight: 800;
     color: var(--accent-yellow);
@@ -580,7 +579,7 @@
 }
 
 .t-media-title {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11.5px;
     font-weight: 700;
     color: var(--text-main);
@@ -595,7 +594,7 @@
 }
 
 .t-media-card {
-    background: rgba(22, 30, 24, 0.8);
+    background: var(--surface-sheet);
     border: 1px solid var(--border-glass);
     border-radius: 8px;
     overflow: hidden;
@@ -606,9 +605,9 @@
 }
 
 .t-media-card:hover {
-    border-color: rgba(255, 216, 95, 0.45);
+    border-color: var(--accent-signal-border);
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 6px 18px rgba(20, 25, 31, 0.08);
 }
 
 .t-media-img-wrap {
@@ -633,7 +632,7 @@
 .t-media-zoom-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(20, 25, 31, 0.08);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -644,7 +643,7 @@
     color: #ffffff;
     font-size: 11px;
     font-weight: 700;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 .t-media-card:hover .t-media-zoom-overlay {
@@ -663,7 +662,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 9.5px;
     font-weight: 700;
     padding: 2px 6px;
@@ -673,30 +672,30 @@
 
 .tag-condition {
     background: rgba(59, 130, 246, 0.15);
-    color: #60a5fa;
+    color: var(--status-info);
     border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
 .tag-damage {
     background: rgba(239, 68, 68, 0.15);
-    color: #f87171;
+    color: var(--status-error);
     border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .tag-receipt {
     background: rgba(168, 85, 247, 0.15);
-    color: #c084fc;
+    color: #7E22CE;
     border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
 .tag-other {
     background: rgba(245, 158, 11, 0.15);
-    color: #fbbf24;
+    color: var(--status-warning);
     border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
 .t-media-date {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 9px;
     color: var(--text-muted);
 }
@@ -705,9 +704,8 @@
 .lightbox-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.92);
-    backdrop-filter: blur(8px);
-    z-index: 10000;
+    background: rgba(19, 23, 28, 0.52);
+z-index: 10000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -719,13 +717,13 @@
     max-width: 900px;
     width: 100%;
     max-height: 90vh;
-    background: #141a16;
-    border: 1px solid rgba(255, 216, 95, 0.25);
+    background: var(--surface-sheet);
+    border: 1px solid var(--accent-signal-soft);
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 20px 60px rgba(19, 23, 28, 0.52);
 }
 
 .lightbox-header-bar {
@@ -733,7 +731,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 12px 16px;
-    background: #18221b;
+    background: var(--surface-sheet);
     border-bottom: 1px solid var(--border-glass);
 }
 
@@ -746,7 +744,7 @@
 
 .lightbox-footer-bar {
     padding: 10px 16px;
-    background: #18221b;
+    background: var(--surface-sheet);
     border-top: 1px solid var(--border-glass);
 }
 
@@ -773,5 +771,13 @@
     }
     .vin-history-layout .mobile-menu-btn {
         display: flex;
+    }
+}
+
+
+/* Unified Tablet/Mobile Sidebar Collapse */
+@media (max-width: 1024px) {
+    .vin-history-wrapper {
+        margin-left: 0;
     }
 }

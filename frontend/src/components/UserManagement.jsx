@@ -475,9 +475,9 @@ export default function UserManagement() {
                                     className={`filter-chip chip-disabled ${roleFilter === 'disabled' ? 'active' : ''}`}
                                     onClick={() => setRoleFilter('disabled')}
                                     style={{
-                                        borderColor: roleFilter === 'disabled' ? 'var(--status-error)' : 'rgba(239, 68, 68, 0.3)',
-                                        color: roleFilter === 'disabled' ? '#fff' : '#fca5a5',
-                                        backgroundColor: roleFilter === 'disabled' ? 'rgba(239, 68, 68, 0.3)' : 'rgba(239, 68, 68, 0.08)'
+                                        borderColor: roleFilter === 'disabled' ? 'var(--status-error)' : 'var(--status-error-border)',
+                                        color: roleFilter === 'disabled' ? '#FFFFFF' : 'var(--status-error)',
+                                        backgroundColor: roleFilter === 'disabled' ? 'var(--status-error)' : 'var(--status-error-bg)'
                                     }}
                                 >
                                     <BlockIcon fontSize="inherit" style={{ marginRight: '4px' }} />

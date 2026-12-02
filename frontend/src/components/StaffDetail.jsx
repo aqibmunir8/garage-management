@@ -765,7 +765,7 @@ export default function StaffDetail() {
                                                         <div className="detail-line">
                                                             <span className="detail-label">Client / Owner:</span>
                                                             <span className="detail-val">
-                                                                {car.owner_name} {car.owner_is_vip && <StarIcon style={{ fontSize: 13, color: '#ffd85f', verticalAlign: 'middle' }} />}
+                                                                {car.owner_name} {car.owner_is_vip && <StarIcon style={{ fontSize: 13, color: '#D9480F', verticalAlign: 'middle' }} />}
                                                             </span>
                                                         </div>
                                                         <div className="detail-line">

@@ -139,6 +139,7 @@ export default function Invoices() {
         .reduce((sum, inv) => sum + parseFloat(inv.total_amount || 0), 0);
 
     const pendingCount = invoicesList.filter((inv) => (inv.status || '').toLowerCase() === 'pending').length;
+    const paidCount = invoicesList.filter((inv) => (inv.status || '').toLowerCase() === 'paid').length;
 
     const totalCollected = invoicesList
         .filter((inv) => (inv.status || '').toLowerCase() === 'paid')
@@ -187,7 +188,7 @@ export default function Invoices() {
                                 <SearchIcon className="search-icon" />
                                 <input
                                     type="text"
-                                    placeholder="Search by Invoice #, WO, Owner, Plate..."
+                                    placeholder="Search Invoice, WO, Owner..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                 />
@@ -251,7 +252,7 @@ export default function Invoices() {
                                             checked={statusFilter === 'paid'}
                                             onChange={() => setStatusFilter('paid')}
                                         />
-                                        <span className="text-success-hover">Paid</span>
+                                        <span className="text-success-hover">Paid ({paidCount})</span>
                                     </label>
                                     <label className="radio-label">
                                         <input

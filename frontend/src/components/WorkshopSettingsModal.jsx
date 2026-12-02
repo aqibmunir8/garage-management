@@ -447,7 +447,8 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
                 </div>
 
                 {/* Body Form */}
-                <form onSubmit={handleSave} className="settings-modal-body">
+                <form onSubmit={handleSave} className="settings-modal-form">
+                    <div className="settings-modal-body">
                     {activeTab === 'hours' && (
                         <div className="settings-tab-content">
                             {/* Section: Operating Days */}
@@ -536,7 +537,7 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
 
                                 {/* Quick Schedule Templates */}
                                 <div className="settings-templates-label">Quick Schedule Presets:</div>
-                                <div className="settings-preset-chips">
+                                <div className="settings-preset-chips settings-preset-chips--schedule">
                                     {SCHEDULE_PRESETS.map((preset) => (
                                         <button
                                             type="button"
@@ -681,6 +682,8 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
 
                                             const leftPct = Math.max(0, Math.min(100, ((sMin - dayStart) / dayTotal) * 100));
                                             const widthPct = Math.max(1.5, Math.min(100 - leftPct, ((eMin - sMin) / dayTotal) * 100));
+                                            const shortStart = (s.start || '').split(':')[0] || s.start;
+                                            const shortEnd = (s.end || '').split(':')[0] || s.end;
 
                                             return (
                                                 <div
@@ -689,7 +692,8 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
                                                     style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
                                                     title={`${s.label || `Shift ${i + 1}`}: ${s.start} - ${s.end}`}
                                                 >
-                                                    <span>{s.start} - {s.end}</span>
+                                                    <span className="timeline-text-desktop">{s.start} - {s.end}</span>
+                                                    <span className="timeline-text-mobile">{shortStart}–{shortEnd}</span>
                                                 </div>
                                             );
                                         })}
@@ -714,7 +718,8 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
                                                     style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
                                                     title={`Break: ${b.start} - ${b.end} (${formatDuration(b.durationMinutes)})`}
                                                 >
-                                                    <span>☕ Break</span>
+                                                    <span className="timeline-text-desktop">☕ Break</span>
+                                                    <span className="timeline-text-mobile">☕</span>
                                                 </div>
                                             );
                                         })}
@@ -736,7 +741,7 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
 
                                 {/* Slot Duration Selector */}
                                 <div className="settings-form-row" style={{ marginTop: '16px' }}>
-                                    <div className="settings-field-group" style={{ gridColumn: 'span 2' }}>
+                                    <div className="settings-field-group settings-field-full">
                                         <label>Standard Appointment Slot Duration</label>
                                         <select
                                             className="settings-select font-mono"
@@ -779,7 +784,9 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
                                                 onClick={() => handleSelectCurrencyPreset(preset)}
                                                 title={preset.name}
                                             >
-                                                <span>{preset.symbol}</span>
+                                                {preset.symbol && preset.symbol.toUpperCase() !== preset.code.toUpperCase() && (
+                                                    <span>{preset.symbol}</span>
+                                                )}
                                                 <span>{preset.code}</span>
                                             </button>
                                         );
@@ -866,7 +873,7 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
                                 </div>
 
                                 <div className="settings-form-row">
-                                    <div className="settings-field-group" style={{ gridColumn: 'span 2' }}>
+                                    <div className="settings-field-group settings-field-full">
                                         <label>Tax Percentage (0% to 100%)</label>
                                         <input
                                             type="number"
@@ -884,17 +891,17 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
 
                                 {/* Tax Calculation Live Breakdown */}
                                 <div className="settings-preview-banner" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '6px' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--ink-secondary)' }}>
                                         <span>Sample Subtotal:</span>
                                         <span className="font-mono">{currencySymbol} {formattedSample}</span>
                                     </div>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#ffd85f' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9480F' }}>
                                         <span>Calculated VAT ({numTax}%):</span>
                                         <span className="font-mono">{currencySymbol} {sampleTaxAmount}</span>
                                     </div>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, color: '#ffffff', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '4px' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, color: 'var(--ink-primary)', borderTop: '1px solid var(--border-hairline)', paddingTop: '4px' }}>
                                         <span>Sample Gross Invoice Total:</span>
-                                        <span className="font-mono" style={{ color: '#ffd85f' }}>{currencySymbol} {sampleTotal}</span>
+                                        <span className="font-mono" style={{ color: '#D9480F' }}>{currencySymbol} {sampleTotal}</span>
                                     </div>
                                 </div>
 
@@ -924,7 +931,7 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
                                         <Inventory2Icon className="settings-section-icon" />
                                         <h4 className="settings-section-title">Inventory Valuation & Selling Strategy</h4>
                                     </div>
-                                    <span className="settings-section-badge font-mono" style={{ color: '#ffd85f', borderColor: 'rgba(255, 216, 95, 0.4)' }}>
+                                    <span className="settings-section-badge font-mono" style={{ color: '#D9480F', borderColor: 'rgba(217, 72, 15, 0.25)' }}>
                                         ACTIVE: {valuationMethod.toUpperCase()}
                                     </span>
                                 </div>
@@ -1028,7 +1035,7 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
                                 {/* Live Simulation Callout */}
                                 <div className="valuation-sim-box">
                                     <div className="valuation-sim-head">
-                                        <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#ffd85f' }}>analytics</span>
+                                        <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#D9480F' }}>analytics</span>
                                         <strong>How This Affects Repair Orders:</strong>
                                     </div>
                                     <div className="valuation-sim-content">
@@ -1053,7 +1060,9 @@ export default function WorkshopSettingsModal({ isOpen, onClose, onSaved }) {
                         </div>
                     )}
 
-                    {/* Footer */}
+                    </div>
+
+                    {/* Sticky Footer */}
                     <div className="settings-modal-footer">
                         <button
                             type="button"

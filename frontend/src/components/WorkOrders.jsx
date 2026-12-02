@@ -243,10 +243,10 @@ export default function WorkOrders() {
                             </div>
                             <div className="pipeline-steps-grid">
                                 {[
-                                    { key: 'received', step: '01', label: 'Received', icon: 'pending_actions', count: receivedCount, color: '#38bdf8' },
-                                    { key: 'scheduled', step: '02', label: 'Scheduled', icon: 'calendar_month', count: scheduledCount, color: '#34d399' },
+                                    { key: 'received', step: '01', label: 'Received', icon: 'pending_actions', count: receivedCount, color: '#0369A1' },
+                                    { key: 'scheduled', step: '02', label: 'Scheduled', icon: 'calendar_month', count: scheduledCount, color: '#15803D' },
                                     { key: 'diagnosed', step: '03', label: 'Diagnosed', icon: 'handyman', count: diagnosedCount, color: '#c084fc' },
-                                    { key: 'in_progress', step: '04', label: 'In Progress', icon: 'build', count: inProgressCount, color: '#fbbf24' },
+                                    { key: 'in_progress', step: '04', label: 'In Progress', icon: 'build', count: inProgressCount, color: '#B45309' },
                                     { key: 'ready', step: '05', label: 'Ready for Pickup', icon: 'task_alt', count: readyPickupCount, color: '#2dd4bf' },
                                     { key: 'completed', step: '06', label: 'Completed', icon: 'check_circle', count: completedCount, color: '#10b981' },
                                 ].map((s) => (
@@ -438,7 +438,7 @@ export default function WorkOrders() {
                                                                         style={{
                                                                             background: 'none',
                                                                             border: '1px solid rgba(239, 68, 68, 0.35)',
-                                                                            color: '#f87171',
+                                                                            color: '#B91C1C',
                                                                             width: '32px',
                                                                             height: '32px',
                                                                             borderRadius: '6px',
@@ -511,7 +511,7 @@ export default function WorkOrders() {
                 >
                     <div
                         style={{
-                            backgroundColor: 'var(--bg-olive-card, #202b22)',
+                            backgroundColor: 'var(--bg-olive-card, var(--surface-sheet))',
                             border: '1px solid rgba(239, 68, 68, 0.4)',
                             borderRadius: '12px',
                             maxWidth: '480px',
@@ -528,7 +528,7 @@ export default function WorkOrders() {
                                     height: '40px',
                                     borderRadius: '8px',
                                     backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                                    color: '#f87171',
+                                    color: '#B91C1C',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -537,10 +537,10 @@ export default function WorkOrders() {
                                 <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>warning</span>
                             </div>
                             <div>
-                                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--text-main, #f0f4f1)' }}>
+                                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--text-main, var(--ink-primary))' }}>
                                     Delete Work Order
                                 </h3>
-                                <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted, #a3b1a6)' }}>
+                                <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted, var(--ink-secondary))' }}>
                                     Confirm complete removal from workshop queue
                                 </p>
                             </div>
@@ -549,7 +549,7 @@ export default function WorkOrders() {
                         <div
                             style={{
                                 backgroundColor: 'rgba(22, 30, 24, 0.8)',
-                                border: '1px solid rgba(255, 216, 95, 0.15)',
+                                border: '1px solid rgba(217, 72, 15, 0.25)',
                                 borderRadius: '8px',
                                 padding: '14px',
                                 marginBottom: '16px',
@@ -574,7 +574,7 @@ export default function WorkOrders() {
                                         textTransform: 'uppercase',
                                         fontSize: '11px',
                                         fontWeight: 700,
-                                        color: '#38bdf8',
+                                        color: '#0369A1',
                                         backgroundColor: 'rgba(56, 189, 248, 0.12)',
                                         padding: '2px 8px',
                                         borderRadius: '4px',
@@ -598,7 +598,7 @@ export default function WorkOrders() {
                                     height: '38px',
                                     padding: '0 16px',
                                     backgroundColor: 'transparent',
-                                    border: '1px solid var(--border-glass, rgba(255, 216, 95, 0.15))',
+                                    border: '1px solid var(--border-glass, rgba(217, 72, 15, 0.25))',
                                     color: 'var(--text-muted)',
                                     borderRadius: '6px',
                                     cursor: 'pointer',

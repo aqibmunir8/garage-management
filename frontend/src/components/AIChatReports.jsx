@@ -289,15 +289,15 @@ export default function AIChatReports() {
                                     </span>
                                     <span>
                                         {isAdmin
-                                            ? '🛡️ Full Administrative Scope: Access live reports across work orders, inventory, billing, and scheduling.'
-                                            : `🔒 Strict Data Isolation: Queries are securely sandboxed to your customer account (${user?.owner_id || 'Verified Owner'}).`}
+                                            ? 'Full administrative scope: query live reports across work orders, inventory, billing, and scheduling.'
+                                            : `Customer scope: queries are scoped to your vehicle account (${user?.owner_id || 'Verified Owner'}).`}
                                     </span>
                                 </div>
 
                                 {/* Preset Suggestions Grid - Available ONLY for Admin */}
                                 {isAdmin && suggestions.length > 0 && (
                                     <div className="welcome-suggestions-section">
-                                        <span className="suggestions-title">💡 Quick Start Prompt Recommendations:</span>
+                                        <span className="suggestions-title">Quick start prompts</span>
                                         <div className="suggestions-grid">
                                             {suggestions.map((item, idx) => (
                                                 <button
